@@ -26,7 +26,7 @@ window.I18N = {
       p3: "Además domino la integración de herramientas de marketing digital —Google Analytics, Tag Manager, Google Ads— para que cada web esté lista para el análisis de datos y la optimización de campañas.",
       stats: [
         { n: "5+", l: "Años de experiencia" },
-        { n: "4", l: "Proyectos destacados" },
+        { n: "5", l: "Proyectos destacados" },
         { n: "10+", l: "Tecnologías" }
       ],
       portraitNote: "retrato / foto Sergi"
@@ -52,6 +52,7 @@ window.I18N = {
       view: "Visitar web",
       code: "Ver código",
       items: [
+        { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma para un artista visual que trabaja con escultura, instalación y fotografía. Tema de WordPress a medida y un diseño sobrio que deja todo el protagonismo a la obra.", tags: ["Diseño web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
         { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Artista escénica", year: "2026", desc: "Web portfolio multiidioma para una artista de escenografía, vestuario, iluminación y arte digital. Diseño limpio centrado en mostrar la obra visual.", tags: ["Diseño web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.png", kind: "E-commerce · Mobiliario & decoración", year: "2020 - 2026", desc: "Desarrollo y mantenimiento full-stack de la web de DECOWOOD®, marca de mobiliario y decoración para el hogar. Nuevas funcionalidades, adaptación de templates, optimización de rendimiento y SEO técnico on-page.", tags: ["Full-stack", "SEO técnico", "Rendimiento", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
         { name: "Tavola", shot: "/assets/shot-tavola.png", kind: "E-commerce · Floristería & Decoración", year: "2024 - 2025", desc: "Tienda online de floristería y decoración en Barcelona. Catálogo de ramos, centros de mesa, plantas y talleres, con desarrollo responsive y SEO técnico para mejorar el posicionamiento.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — tienda online" },
@@ -143,7 +144,7 @@ window.I18N = {
       p3: "A més domino la integració d'eines de màrqueting digital —Google Analytics, Tag Manager, Google Ads— perquè cada web estigui preparada per a l'anàlisi de dades i l'optimització de campanyes.",
       stats: [
         { n: "5+", l: "Anys d'experiència" },
-        { n: "4", l: "Projectes destacats" },
+        { n: "5", l: "Projectes destacats" },
         { n: "10+", l: "Tecnologies" }
       ],
       portraitNote: "retrat / foto Sergi"
@@ -169,6 +170,7 @@ window.I18N = {
       view: "Visitar web",
       code: "Veure codi",
       items: [
+        { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma per a un artista visual que treballa amb escultura, instal·lació i fotografia. Tema de WordPress a mida i un disseny sobri que deixa tot el protagonisme a l'obra.", tags: ["Disseny web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
         { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Artista escènica", year: "2026", desc: "Web portfolio multiidioma per a una artista d'escenografia, vestuari, il·luminació i art digital. Disseny net centrat a mostrar l'obra visual.", tags: ["Disseny web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.png", kind: "E-commerce · Mobiliari & decoració", year: "2020 - 2026", desc: "Desenvolupament i manteniment full-stack del web de DECOWOOD®, marca de mobiliari i decoració per a la llar. Noves funcionalitats, adaptació de templates, optimització de rendiment i SEO tècnic on-page.", tags: ["Full-stack", "SEO tècnic", "Rendiment", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
         { name: "Tavola", shot: "/assets/shot-tavola.png", kind: "E-commerce · Floristeria & Decoració", year: "2024 - 2025", desc: "Botiga online de floristeria i decoració a Barcelona. Catàleg de rams, centres de taula, plantes i tallers, amb desenvolupament responsive i SEO tècnic per millorar el posicionament.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — botiga online" },
@@ -260,7 +262,7 @@ window.I18N = {
       p3: "I also handle the integration of digital marketing tools —Google Analytics, Tag Manager, Google Ads— so every website is ready for data analysis and campaign optimization.",
       stats: [
         { n: "5+", l: "Years of experience" },
-        { n: "4", l: "Featured projects" },
+        { n: "5", l: "Featured projects" },
         { n: "10+", l: "Technologies" }
       ],
       portraitNote: "portrait / photo of Sergi"
@@ -286,6 +288,7 @@ window.I18N = {
       view: "Visit site",
       code: "View code",
       items: [
+        { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Visual artist", year: "2026", desc: "Multilingual portfolio website for a visual artist working in sculpture, installation and photography. A custom WordPress theme with a restrained design that lets the work take centre stage.", tags: ["Web design", "WordPress", "Multilingual", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
         { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Stage artist", year: "2026", desc: "Multilingual portfolio website for a scenography, costume, lighting and digital-art artist. A clean design focused on showcasing the visual work.", tags: ["Web design", "Multilingual", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.png", kind: "E-commerce · Furniture & home decor", year: "2020 - 2026", desc: "Full-stack development and maintenance of the DECOWOOD® website, a furniture and home-decor brand. New features, template adaptation, performance optimization and technical on-page SEO.", tags: ["Full-stack", "Technical SEO", "Performance", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — site" },
         { name: "Tavola", shot: "/assets/shot-tavola.png", kind: "E-commerce · Florist & Decor", year: "2024 - 2025", desc: "Online florist and home-decor store in Barcelona. A catalog of bouquets, centerpieces, plants and workshops, with responsive development and technical SEO to boost rankings.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — online store" },
