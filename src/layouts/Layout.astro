@@ -5,11 +5,13 @@ interface Props {
   title: string
   description: string
   image?: string
+  // páginas que no deben salir en Google, como la política de cookies
+  noindex?: boolean
 }
 
 // ?v=2: la imagen cambió en diciembre de 2026. Con otra URL, Facebook, WhatsApp y LinkedIn
 // descargan la nueva en vez de reutilizar la que tienen guardada. Súbelo si vuelve a cambiar
-const { description, title, image = "/og-image.jpg?v=2" } = Astro.props
+const { description, title, image = "/og-image.jpg?v=2", noindex = false } = Astro.props
 
 // Preview al compartir (LinkedIn, WhatsApp, X…): las URLs deben ser absolutas
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
@@ -24,6 +26,9 @@ const imageURL = new URL(image, Astro.site)
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {/* fuera de Google, pero siguiendo sus enlaces. No se bloquea en robots.txt: si Google no
+        pudiera leer la página, no vería esta etiqueta y podría indexar la dirección igualmente */}
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     {/* Open Graph (LinkedIn, Facebook, WhatsApp…) */}
     <meta property="og:type" content="website" />
@@ -43,6 +48,21 @@ const imageURL = new URL(image, Astro.site)
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
+
+    {/* Nombre del sitio en Google: lo toma de este dato estructurado de la portada.
+        Sin él, encima del enlace sale el dominio (sergisagrera.com) */}
+    {Astro.url.pathname === "/" && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Sergi Sagrera",
+          alternateName: ["Sergi Sagrera Madrona", "sergisagrera.com"],
+          url: new URL("/", Astro.site).href,
+        })}
+      />
+    )}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
