@@ -6,7 +6,7 @@ const home = path === "/" || path === ""
 const base = home ? "" : "/"
 ---
 <nav id="nav">
-  <a href={home ? "#hero" : "/"} class="brand" data-magnet><span class="dot"></span>Sergi Sagrera</a>
+  <a href={home ? "#hero" : "/"} class="brand"><span class="dot"></span>Sergi Sagrera</a>
   <div class="nav-links" id="navlinks">
     <a href={`${base}#about`} data-i18n="nav.about">Sobre mí</a>
     <a href={`${base}#experience`} data-i18n="nav.experience">Experiencia</a>
@@ -20,8 +20,8 @@ const base = home ? "" : "/"
       <button data-lang="ca">CA</button>
       <button data-lang="en">EN</button>
     </div>
-    <button class="toggle" id="themeBtn" aria-label="Cambiar tema"></button>
-    <button class="burger" id="burger" aria-label="Menú">
+    <button class="toggle" id="themeBtn" aria-label="Cambiar tema" data-i18n-aria="ui.theme"></button>
+    <button class="burger" id="burger" aria-label="Menú" data-i18n-aria="ui.menu" aria-expanded="false" aria-controls="navlinks">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="16" x2="21" y2="16"/></svg>
     </button>
   </div>
