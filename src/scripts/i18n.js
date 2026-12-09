@@ -45,9 +45,9 @@ window.I18N = {
       code: "Ver código",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma para un artista visual que trabaja con escultura, instalación y fotografía. Tema de WordPress a medida y un diseño sobrio que deja todo el protagonismo a la obra.", tags: ["Diseño web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Artista escénica", year: "2026", desc: "Web portfolio multiidioma para una artista de escenografía, vestuario, iluminación y arte digital. Diseño limpio centrado en mostrar la obra visual.", tags: ["Diseño web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
-        { name: "DECOWOOD®", shot: "/assets/shot-decowood.jpg", kind: "E-commerce · Mobiliario & decoración", year: "2020 - 2026", desc: "Desarrollo y mantenimiento full-\u2060stack de la web de DECOWOOD®, marca de mobiliario y decoración para el hogar. Nuevas funcionalidades, adaptación de plantillas, optimización de rendimiento y SEO técnico on-\u2060page.", tags: ["Full-stack", "SEO técnico", "Rendimiento", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
-        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Floristería & Decoración", year: "2024 - 2025", desc: "Tienda online de floristería y decoración en Barcelona. Catálogo de ramos, centros de mesa, plantas y talleres, con desarrollo responsive y SEO técnico para mejorar el posicionamiento.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — tienda online" },
+        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", kind: "Portfolio · Artista escénica", year: "2026", desc: "Web portfolio multiidioma para una artista de escenografía, vestuario, iluminación y arte digital. Diseño limpio centrado en mostrar la obra visual.", tags: ["Diseño web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", kind: "E-commerce · Mobiliario & decoración", year: "2020 - 2026", desc: "Desarrollo y mantenimiento full-\u2060stack de la web de DECOWOOD®, marca de mobiliario y decoración para el hogar. Nuevas funcionalidades, adaptación de plantillas, optimización de rendimiento y SEO técnico on-\u2060page.", tags: ["Full-stack", "SEO técnico", "Rendimiento", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
+        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Floristería & Decoración", year: "2024 - 2025", desc: "Tienda online de floristería y decoración en Barcelona. Catálogo de ramos, centros de mesa, plantas y talleres, con desarrollo responsive y SEO técnico para mejorar el posicionamiento.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], img: "Tavola — tienda online" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.png", kind: "Módulo PrestaShop · Open source", year: "2023", desc: "Módulo de PrestaShop que permite crear campos personalizados para productos, categorías y otros elementos del back-\u2060office. Construido con PHP y Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — módulo PrestaShop" }
       ]
     },
@@ -84,7 +84,7 @@ window.I18N = {
     },
     cookiesPage: {
       title: "Política de cookies",
-      updated: "Última actualización: junio de 2026",
+      updated: "Última actualización: diciembre de 2026",
       intro: "Esta política explica qué son las cookies, cuáles utiliza este sitio web y cómo puedes gestionarlas o retirar tu consentimiento.",
       responsibleTitle: "Responsable",
       responsibleText: "El responsable del tratamiento de los datos es Sergi Sagrera (sergisagrera.com). Para cualquier consulta puedes escribir a hola@sergisagrera.com.",
@@ -92,15 +92,16 @@ window.I18N = {
       s1Title: "¿Qué son las cookies?",
       s1Text: "Las cookies son pequeños archivos que se almacenan en tu dispositivo al visitar una web. Sirven para que el sitio funcione, recordar preferencias o medir su uso.",
       s2Title: "¿Qué cookies uso?",
-      s2Text: "Las cookies de analítica solo se cargan si das tu consentimiento. Las necesarias (tema e idioma) se guardan en tu navegador y no te rastrean.",
+      s2Text: "Las cookies de analítica solo se cargan si das tu consentimiento. Las necesarias (tema, idioma y tu decisión sobre las cookies) se guardan en tu navegador y no te rastrean.",
       th: { name: "Cookie", provider: "Proveedor", purpose: "Finalidad", duration: "Duración" },
       rows: [
         { name: "_ga", provider: "Google Analytics", purpose: "Distinguir usuarios de forma anónima", duration: "2 años" },
         { name: "_ga_*", provider: "Google Analytics", purpose: "Mantener el estado de la sesión", duration: "2 años" },
-        { name: "ss-theme · ss-lang", provider: "Este sitio", purpose: "Recordar tema e idioma (no rastrea)", duration: "Persistente" }
+        { name: "ss-theme · ss-lang", provider: "Este sitio", purpose: "Recordar tema e idioma (no rastrea)", duration: "Persistente" },
+        { name: "ss-consent", provider: "Este sitio", purpose: "Recordar tu decisión sobre las cookies (no rastrea)", duration: "12 meses" }
       ],
       s3Title: "Base legal",
-      s3Text: "Las cookies analíticas solo se activan con tu consentimiento explícito mediante el Consent Mode v2 de Google. Hasta entonces no se almacena ninguna cookie de análisis.",
+      s3Text: "Las cookies analíticas solo se activan con tu consentimiento explícito. Hasta que aceptas, Google Analytics no se carga, no envía ningún dato y no guarda ninguna cookie de análisis.",
       s4Title: "Gestionar o retirar el consentimiento",
       s4Text: "Puedes cambiar tu decisión cuando quieras desde el enlace «Cookies» del pie de página, o borrando las cookies desde la configuración de tu navegador.",
       s5Title: "Más información",
@@ -148,9 +149,9 @@ window.I18N = {
       code: "Veure codi",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma per a un artista visual que treballa amb escultura, instal·lació i fotografia. Tema de WordPress a mida i un disseny sobri que deixa tot el protagonisme a l'obra.", tags: ["Disseny web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Artista escènica", year: "2026", desc: "Web portfolio multiidioma per a una artista d'escenografia, vestuari, il·luminació i art digital. Disseny net centrat a mostrar l'obra visual.", tags: ["Disseny web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
-        { name: "DECOWOOD®", shot: "/assets/shot-decowood.jpg", kind: "E-commerce · Mobiliari & decoració", year: "2020 - 2026", desc: "Desenvolupament i manteniment full-\u2060stack del web de DECOWOOD®, marca de mobiliari i decoració per a la llar. Noves funcionalitats, adaptació de plantilles, optimització de rendiment i SEO tècnic on-\u2060page.", tags: ["Full-stack", "SEO tècnic", "Rendiment", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
-        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Floristeria & Decoració", year: "2024 - 2025", desc: "Botiga online de floristeria i decoració a Barcelona. Catàleg de rams, centres de taula, plantes i tallers, amb desenvolupament responsive i SEO tècnic per millorar el posicionament.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — botiga online" },
+        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", kind: "Portfolio · Artista escènica", year: "2026", desc: "Web portfolio multiidioma per a una artista d'escenografia, vestuari, il·luminació i art digital. Disseny net centrat a mostrar l'obra visual.", tags: ["Disseny web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", kind: "E-commerce · Mobiliari & decoració", year: "2020 - 2026", desc: "Desenvolupament i manteniment full-\u2060stack del web de DECOWOOD®, marca de mobiliari i decoració per a la llar. Noves funcionalitats, adaptació de plantilles, optimització de rendiment i SEO tècnic on-\u2060page.", tags: ["Full-stack", "SEO tècnic", "Rendiment", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
+        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Floristeria & Decoració", year: "2024 - 2025", desc: "Botiga online de floristeria i decoració a Barcelona. Catàleg de rams, centres de taula, plantes i tallers, amb desenvolupament responsive i SEO tècnic per millorar el posicionament.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], img: "Tavola — botiga online" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.png", kind: "Mòdul PrestaShop · Open source", year: "2023", desc: "Mòdul de PrestaShop que permet crear camps personalitzats per a productes, categories i altres elements del back-\u2060office. Construït amb PHP i Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — mòdul PrestaShop" }
       ]
     },
@@ -187,7 +188,7 @@ window.I18N = {
     },
     cookiesPage: {
       title: "Política de cookies",
-      updated: "Última actualització: juny de 2026",
+      updated: "Última actualització: desembre de 2026",
       intro: "Aquesta política explica què són les cookies, quines utilitza aquest lloc web i com pots gestionar-les o retirar el teu consentiment.",
       responsibleTitle: "Responsable",
       responsibleText: "El responsable del tractament de les dades és Sergi Sagrera (sergisagrera.com). Per a qualsevol consulta pots escriure a hola@sergisagrera.com.",
@@ -195,15 +196,16 @@ window.I18N = {
       s1Title: "Què són les cookies?",
       s1Text: "Les cookies són petits arxius que es desen al teu dispositiu en visitar un web. Serveixen perquè el lloc funcioni, recordar preferències o mesurar-ne l'ús.",
       s2Title: "Quines cookies faig servir?",
-      s2Text: "Les cookies d'analítica només es carreguen si hi dones el consentiment. Les necessàries (tema i idioma) es desen al teu navegador i no et rastregen.",
+      s2Text: "Les cookies d'analítica només es carreguen si hi dones el consentiment. Les necessàries (tema, idioma i la teva decisió sobre les cookies) es desen al teu navegador i no et rastregen.",
       th: { name: "Cookie", provider: "Proveïdor", purpose: "Finalitat", duration: "Durada" },
       rows: [
         { name: "_ga", provider: "Google Analytics", purpose: "Distingir usuaris de manera anònima", duration: "2 anys" },
         { name: "_ga_*", provider: "Google Analytics", purpose: "Mantenir l'estat de la sessió", duration: "2 anys" },
-        { name: "ss-theme · ss-lang", provider: "Aquest lloc", purpose: "Recordar tema i idioma (no rastreja)", duration: "Persistent" }
+        { name: "ss-theme · ss-lang", provider: "Aquest lloc", purpose: "Recordar tema i idioma (no rastreja)", duration: "Persistent" },
+        { name: "ss-consent", provider: "Aquest lloc", purpose: "Recordar la teva decisió sobre les cookies (no rastreja)", duration: "12 mesos" }
       ],
       s3Title: "Base legal",
-      s3Text: "Les cookies analítiques només s'activen amb el teu consentiment explícit mitjançant el Consent Mode v2 de Google. Fins llavors no es desa cap cookie d'anàlisi.",
+      s3Text: "Les cookies analítiques només s'activen amb el teu consentiment explícit. Fins que no acceptes, Google Analytics no es carrega, no envia cap dada i no desa cap cookie d'anàlisi.",
       s4Title: "Gestionar o retirar el consentiment",
       s4Text: "Pots canviar la teva decisió quan vulguis des de l'enllaç «Cookies» del peu de pàgina, o esborrant les cookies des de la configuració del navegador.",
       s5Title: "Més informació",
@@ -251,9 +253,9 @@ window.I18N = {
       code: "View code",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.jpg", kind: "Portfolio · Visual artist", year: "2026", desc: "Multilingual portfolio website for a visual artist working in sculpture, installation and photography. A custom WordPress theme with a restrained design that lets the work take center stage.", tags: ["Web design", "WordPress", "Multilingual", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.png", kind: "Portfolio · Stage artist", year: "2026", desc: "Multilingual portfolio website for an artist working in scenography, costume, lighting and digital art. A clean design focused on her visual work.", tags: ["Web design", "Multilingual", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
-        { name: "DECOWOOD®", shot: "/assets/shot-decowood.jpg", kind: "E-commerce · Furniture & home decor", year: "2020 - 2026", desc: "Full-\u2060stack development and maintenance of the DECOWOOD® website, a furniture and home-\u2060decor brand. New features, template adaptation, performance optimization and technical on-\u2060page SEO.", tags: ["Full-stack", "Technical SEO", "Performance", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — site" },
-        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Florist & Decor", year: "2024 - 2025", desc: "Online florist and home-\u2060decor store in Barcelona. A catalog of bouquets, centerpieces, plants and workshops, with responsive development and technical SEO to improve its rankings.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es", img: "Tavola — online store" },
+        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", kind: "Portfolio · Stage artist", year: "2026", desc: "Multilingual portfolio website for an artist working in scenography, costume, lighting and digital art. A clean design focused on her visual work.", tags: ["Web design", "Multilingual", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", kind: "E-commerce · Furniture & home decor", year: "2020 - 2026", desc: "Full-\u2060stack development and maintenance of the DECOWOOD® website, a furniture and home-\u2060decor brand. New features, template adaptation, performance optimization and technical on-\u2060page SEO.", tags: ["Full-stack", "Technical SEO", "Performance", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — site" },
+        { name: "Tavola", shot: "/assets/shot-tavola.jpg", kind: "E-commerce · Florist & Decor", year: "2024 - 2025", desc: "Online florist and home-\u2060decor store in Barcelona. A catalog of bouquets, centerpieces, plants and workshops, with responsive development and technical SEO to improve its rankings.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], img: "Tavola — online store" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.png", kind: "PrestaShop module · Open source", year: "2023", desc: "A PrestaShop module to create custom fields for products, categories and other back-\u2060office elements. Built with PHP and Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — PrestaShop module" }
       ]
     },
@@ -290,7 +292,7 @@ window.I18N = {
     },
     cookiesPage: {
       title: "Cookie policy",
-      updated: "Last updated: June 2026",
+      updated: "Last updated: December 2026",
       intro: "This policy explains what cookies are, which ones this website uses and how you can manage them or withdraw your consent.",
       responsibleTitle: "Data controller",
       responsibleText: "The data controller is Sergi Sagrera (sergisagrera.com). If you have any questions, email hola@sergisagrera.com.",
@@ -298,15 +300,16 @@ window.I18N = {
       s1Title: "What are cookies?",
       s1Text: "Cookies are small files stored on your device when you visit a website. They help the site work, remember preferences or measure usage.",
       s2Title: "Which cookies do I use?",
-      s2Text: "Analytics cookies are only loaded if you give consent. Necessary ones (theme and language) are stored in your browser and don't track you.",
+      s2Text: "Analytics cookies are only loaded if you give consent. Necessary ones (theme, language and your cookie choice) are stored in your browser and don't track you.",
       th: { name: "Cookie", provider: "Provider", purpose: "Purpose", duration: "Duration" },
       rows: [
         { name: "_ga", provider: "Google Analytics", purpose: "Distinguish users anonymously", duration: "2 years" },
         { name: "_ga_*", provider: "Google Analytics", purpose: "Persist session state", duration: "2 years" },
-        { name: "ss-theme · ss-lang", provider: "This site", purpose: "Remember theme and language (no tracking)", duration: "Persistent" }
+        { name: "ss-theme · ss-lang", provider: "This site", purpose: "Remember theme and language (no tracking)", duration: "Persistent" },
+        { name: "ss-consent", provider: "This site", purpose: "Remember your cookie choice (no tracking)", duration: "12 months" }
       ],
       s3Title: "Legal basis",
-      s3Text: "Analytics cookies are only enabled with your explicit consent via Google Consent Mode v2. Until then, no analytics cookie is stored.",
+      s3Text: "Analytics cookies are only enabled with your explicit consent. Until you accept, Google Analytics is not loaded, sends no data and stores no analytics cookie.",
       s4Title: "Manage or withdraw consent",
       s4Text: "You can change your choice anytime from the “Cookies” link in the footer, or by clearing cookies in your browser settings.",
       s5Title: "More information",

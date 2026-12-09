@@ -425,6 +425,9 @@
       try {
         localStorage.setItem("ss-consent", JSON.stringify({ analytics: !!analytics, ts: Date.now() }));
       } catch (e) {}
+      // si se retira con gtag.js ya cargado, seguiría mandando eventos sin cookies: con esta
+      // marca de Google deja de enviar nada en esta visita (al volver a aceptar se reactiva)
+      if (window.__gaId) window["ga-disable-" + window.__gaId] = !analytics;
       if (window.gtag) {
         window.gtag("consent", "update", {
           analytics_storage: analytics ? "granted" : "denied",
@@ -433,6 +436,8 @@
           ad_personalization: "denied"
         });
       }
+      // con la analítica aceptada se carga gtag.js (hasta entonces no está en la página)
+      if (analytics && window.__gaLoad) window.__gaLoad();
       if (!analytics) clearGa();
       hide();
     }

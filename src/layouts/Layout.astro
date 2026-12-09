@@ -65,7 +65,7 @@ const imageURL = new URL(image, Astro.site)
     </script>
 
     {/* Consent Mode v2 — debe ejecutarse ANTES de gtag.js. Por defecto
-        denegado → sin cookies hasta aceptar. Caduca a los 12 meses (AEPD). */}
+        denegado y gtag.js sin cargar hasta aceptar. Caduca a los 12 meses (AEPD). */}
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -88,16 +88,24 @@ const imageURL = new URL(image, Astro.site)
           return s;
         } catch (e) { return null; }
       };
+      // gtag.js solo se carga con la analítica aceptada: sin consentimiento, Google Analytics no
+      // recibe nada (ni las visitas sin cookies del modo avanzado). app.js lo llama al aceptar
+      window.__gaId = "G-L8E2VFSG2Z";
+      window.__gaLoad = function () {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        gtag("js", new Date());
+        gtag("config", window.__gaId);
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + window.__gaId;
+        document.head.appendChild(s);
+      };
       var __prev = window.__gaValidConsent();
       if (__prev && __prev.analytics) {
         gtag("consent", "update", { analytics_storage: "granted" });
+        window.__gaLoad();
       }
-    </script>
-    {/* Google tag (gtag.js) — etiqueta literal para que GA la detecte */}
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-L8E2VFSG2Z"></script>
-    <script is:inline>
-      gtag("js", new Date());
-      gtag("config", "G-L8E2VFSG2Z");
     </script>
   </head>
   <body>
