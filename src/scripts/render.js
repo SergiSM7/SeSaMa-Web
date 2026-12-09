@@ -29,12 +29,31 @@ export function timelineHTML(t) {
   }).join("");
 }
 
+// Ancho de la ventana del proyecto: 90vw hasta 900 px, 52vw hasta 1000, 59vw hasta 1440 y 853 px
+// a partir de ahí (medido en Chrome). Las capturas grandes miden 1706 px, el doble de 853
+const SHOT_SIZES = "(max-width: 900px) 90vw, (max-width: 1000px) 52vw, (max-width: 1440px) 59vw, 853px";
+
+// Cada captura está en WebP entera (p.shot, de p.shotW px de ancho, y a 853 px) y recortada a lo
+// que enseña la ventana (la parte de arriba, en 15:8): -arriba y -arriba-853. Con ratón, la captura
+// baja al pasar por encima y hace falta entera; en pantallas táctiles y con movimiento reducido no se
+// mueve, así que basta el recorte (en móvil, unos 120 KB en vez de 1,4 MB)
+function shotHTML(p) {
+  const base = p.shot.replace(/\.webp$/, "");
+  return `<picture>`
+    + `<source media="(hover: none), (prefers-reduced-motion: reduce)" srcset="${base}-arriba-853.webp 853w, ${base}-arriba.webp ${p.shotW}w" sizes="${SHOT_SIZES}" />`
+    + `<img src="${p.shot}" srcset="${base}-853.webp 853w, ${p.shot} ${p.shotW}w" sizes="${SHOT_SIZES}" alt="${p.img}" loading="lazy" decoding="async" />`
+    + `</picture>`;
+}
+
 // proyectos: nombre grande, datos en columna y captura grande en una ventana de navegador
 export function projectsHTML(t) {
   return t.projects.items.map((p) => {
     const links = [];
-    if (p.url) links.push(`<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${t.projects.view}<span class="arr" aria-hidden="true">↗</span></a>`);
-    if (p.code) links.push(`<a class="proj-link" href="${p.code}" target="_blank" rel="noopener">${t.projects.code}<span class="arr" aria-hidden="true">↗</span></a>`);
+    // el nombre del proyecto va oculto dentro del enlace: los lectores de pantalla y los buscadores leen
+    // «Visitar web: DECOWOOD» y no cuatro «Visitar web» iguales
+    const who = `<span class="vh">: ${p.name}</span>`;
+    if (p.url) links.push(`<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${t.projects.view}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
+    if (p.code) links.push(`<a class="proj-link" href="${p.code}" target="_blank" rel="noopener">${t.projects.code}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     // dirección de la barra: la web sin protocolo ni barra final, o github.com si solo hay código.
     // Si no hay ninguna de las dos, el nombre del proyecto y sin candado
     const domain = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : (p.code ? "github.com" : p.name);
@@ -43,9 +62,7 @@ export function projectsHTML(t) {
       : "";
     // captura larga que baja al pasar el ratón; si no hay, un texto en su lugar.
     // El texto alternativo describe la captura en el idioma elegido (el nombre ya está en el título)
-    const media = p.shot
-      ? `<img src="${p.shot}" alt="${p.img}" loading="lazy" />`
-      : `<span class="ph">${p.img}</span>`;
+    const media = p.shot ? shotHTML(p) : `<span class="ph">${p.img}</span>`;
     return `
         <article class="proj-item reveal">
           <h3 class="proj-name">${p.name}</h3>

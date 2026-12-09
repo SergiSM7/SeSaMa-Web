@@ -21,8 +21,21 @@ import { marqueeHTML } from "../scripts/render.js"
         </div>
       </div>
     </div>
+    {/* La foto es lo más grande del primer pantallazo (el LCP): WebP en tres anchos, y el navegador
+        elige el que necesita según el tamaño de la caja y la densidad de la pantalla. En móvil la caja
+        es min(66 %, 300px); en escritorio mide --photo-w (hasta 420px) pero la foto cubre hasta 1,8
+        veces ese alto, así que se pinta hasta 1,44 veces más ancha (43vw, 605px).
+        sergi.jpeg (el original) se queda en public para el JSON-LD y las direcciones antiguas */}
     <figure class="hero-photo">
-      <img src="/assets/sergi.jpeg" alt="Sergi Sagrera" width="1280" height="1600" fetchpriority="high" />
+      <img
+        src="/assets/sergi-840.webp"
+        srcset="/assets/sergi-480.webp 480w, /assets/sergi-840.webp 840w, /assets/sergi-1280.webp 1280w"
+        sizes="(max-width: 720px) min(66vw, 300px), min(43vw, 605px)"
+        alt="Sergi Sagrera"
+        width="1280"
+        height="1600"
+        fetchpriority="high"
+      />
     </figure>
   </div>
 </section>

@@ -212,7 +212,11 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
     const { l1, em, bar } = heroEls();
     if (!l1 || !em || !bar) return;
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { paint(l1, em, bar, NAME[0], NAME[1], Infinity, Infinity, 2); return; }
+    if (reduce) {
+      document.documentElement.classList.remove("typing");
+      paint(l1, em, bar, NAME[0], NAME[1], Infinity, Infinity, 2);
+      return;
+    }
     typeSeq(NAME[0], NAME[1], 300);
     // easter egg: al pulsar el nombre se reescribe con un guiño y vuelve
     const h1 = l1.closest("h1");
@@ -273,6 +277,8 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
     heroBusy = true;
     caretSteady(bar, true);
     paint(l1, em, bar, a, b, 0, 0, 1);
+    // ya con todas las letras transparentes: el script del head lo ocultaba hasta ahora (clase typing)
+    document.documentElement.classList.remove("typing");
     heroText = [a, b];
     fitHero();
     // por caracteres completos y no por unidades UTF-16: así 👋 y 🌍 no salen partidos («�»)
@@ -415,7 +421,6 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
   /* ---------- INIT ---------- */
   applyLang(lang);
   onScroll();
-  requestAnimationFrame(() => document.body.classList.add("loaded"));
   setTimeout(revealVisible, 200);
   typeHero();
   initConsent();

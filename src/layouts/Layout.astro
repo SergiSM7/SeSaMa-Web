@@ -112,8 +112,8 @@ const ld = Astro.url.pathname === "/" && {
     <meta name="generator" content={Astro.generator} />
     {/* Las fuentes se sirven desde la propia web (public/fonts, @font-face al principio del CSS):
         no hay que conectar con Google antes de pintar, y Google no recibe la IP de cada visita.
-        Se adelanta la descarga de la que usan el nombre y el texto; las demás las pide el CSS */}
-    <link rel="preload" href="/fonts/space-grotesk-v22-latin.woff2" as="font" type="font/woff2" crossorigin />
+        Sin preload: en Chrome, una fuente precargada bloquea el primer pintado, y medido con
+        Lighthouse el FCP y el LCP salían peor que dejando que las pida el CSS */}
     {/* No-flash theme: saved pref → system pref → dark, applied before first paint */}
     <script is:inline>
       (function () {
@@ -123,6 +123,11 @@ const ld = Astro.url.pathname === "/" && {
           var t = saved || (sysDark ? "dark" : "light");
           document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
+        // el nombre se escribe letra a letra (app.js). Se oculta desde el primer pintado para que no
+        // se vea entero, desaparezca y se vuelva a escribir; app.js quita la clase al empezar
+        if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("typing");
+        }
       })();
     </script>
 
@@ -602,6 +607,10 @@ const ld = Astro.url.pathname === "/" && {
       }
       /* letras que aún no se han escrito: siguen en el DOM, pero no se ven */
       .hero .type-rest { opacity: 0; }
+      /* hasta que app.js empieza a escribir (clase typing, del script del head), el nombre no se ve.
+         Si app.js no llega, aparece a los 3 s */
+      html.typing .hero .line { visibility: hidden; animation: heroShow 0s 3s forwards; }
+      @keyframes heroShow { to { visibility: visible; } }
       .hero em .cursor-bar {
         display: inline-block;
         width: 0.06em;
@@ -620,8 +629,10 @@ const ld = Astro.url.pathname === "/" && {
         gap: 24px;
         justify-items: start;
       }
+      /* entran los botones; la frase se ve desde el principio: en móviles pequeños es lo más grande
+         del primer pantallazo (el LCP) y, con fundido, Chrome no la contaba hasta el final */
       @media (prefers-reduced-motion: no-preference) {
-        body.loaded .hero-bottom { animation: fadeUp 0.9s var(--ease) 0.5s backwards; }
+        .hero-ctas { animation: fadeUp 0.9s var(--ease) 0.5s backwards; }
       }
       @keyframes fadeUp {
         from { opacity: 0; transform: translateY(18px); }
