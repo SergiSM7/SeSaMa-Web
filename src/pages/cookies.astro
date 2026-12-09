@@ -2,6 +2,8 @@
 import Layout from "../layouts/Layout.astro"
 import Nav from "../components/Nav.astro"
 import Footer from "../components/Footer.astro"
+import { I18N } from "../scripts/i18n.js"
+import { cookieRowsHTML } from "../scripts/render.js"
 ---
 
 <Layout
@@ -35,12 +37,8 @@ import Footer from "../components/Footer.astro"
               <th data-i18n="cookiesPage.th.duration">Duración</th>
             </tr>
           </thead>
-          <tbody id="cookie-rows">
-            <tr><td>_ga</td><td>Google Analytics</td><td>Distinguir usuarios de forma anónima</td><td>2 años</td></tr>
-            <tr><td>_ga_*</td><td>Google Analytics</td><td>Mantener el estado de la sesión</td><td>2 años</td></tr>
-            <tr><td>ss-theme · ss-lang</td><td>Este sitio</td><td>Recordar tema e idioma (no rastrea)</td><td>Persistente</td></tr>
-            <tr><td>ss-consent</td><td>Este sitio</td><td>Recordar tu decisión sobre las cookies (no rastrea)</td><td>12 meses</td></tr>
-          </tbody>
+          {/* filas generadas desde i18n.js (render.js), las mismas que pinta app.js al cambiar de idioma */}
+          <tbody id="cookie-rows" set:html={cookieRowsHTML(I18N.es)}></tbody>
         </table>
 
         <h2 data-i18n="cookiesPage.s3Title">Base legal</h2>

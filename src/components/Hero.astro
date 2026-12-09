@@ -1,4 +1,6 @@
 ---
+import { I18N } from "../scripts/i18n.js"
+import { marqueeHTML } from "../scripts/render.js"
 ---
 <section id="hero">
   <div class="wrap hero-inner">
@@ -26,4 +28,4 @@
 </section>
 
 <!-- CINTA -->
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+<div class="marquee" aria-hidden="true" data-nosnippet><div class="marquee-track" id="marquee" set:html={marqueeHTML(I18N.es)}></div></div>

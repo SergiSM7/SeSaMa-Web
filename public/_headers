@@ -1,10 +1,24 @@
-# Cabeceras que Cloudflare añade a los archivos de la web. Cloudflare lee este archivo al
-# desplegar y no lo publica. Sin él, todo va con "max-age=0, must-revalidate": el navegador
-# vuelve a preguntar por cada archivo en cada visita.
+# Cabeceras que Cloudflare añade a las respuestas de la web. Cloudflare lee este archivo al
+# desplegar y no lo publica (/_headers da 404). Sin él, todo va con "max-age=0, must-revalidate":
+# el navegador vuelve a preguntar por cada archivo en cada visita.
 #
-# El HTML se queda así (max-age=0), para que cada publicación se vea al momento sin purgar nada.
-# Si dos reglas ponen Cache-Control al mismo archivo, Cloudflare junta los dos valores: por eso
-# estas rutas no se solapan.
+# El HTML no lleva regla y se queda con max-age=0: cada publicación se ve al momento sin purgar
+# nada, y nadie carga un HTML viejo que pida archivos de /_astro/ que ya no existen.
+# Si dos reglas ponen la misma cabecera, Cloudflare junta los valores con comas: por eso
+# Cache-Control solo va en rutas que no se solapan, y /* no lo lleva.
+# HSTS no va aquí: se activa en el panel de Cloudflare (SSL/TLS > Edge Certificates).
+
+# Todas las respuestas. Protección básica (sin iframes de otras webs, sin <base> ni <object>
+# ajenos, sin cámara ni micrófono…) y Vary, para que una caché intermedia no sirva la versión
+# comprimida a quien no la entiende
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Vary: Accept-Encoding
 
 # CSS y JS de Astro: el nombre lleva un hash que cambia con el contenido. Un año
 /_astro/*
@@ -14,7 +28,22 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Foto y capturas: no llevan hash, así que un día. Si sustituyes una con el mismo nombre, quien
-# ya la tenga puede tardar hasta un día en ver la nueva: mejor ponle otro nombre
+# Archivos sin hash en el nombre: un día sin preguntar y, después, hasta una semana con la copia
+# guardada mientras el navegador comprueba en segundo plano si hay una nueva. Si sustituyes uno
+# con el mismo nombre, quien ya lo tenga puede verlo viejo hasta un día (más una visita): para que
+# se vea al momento, cambia el nombre o añade ?v=2 donde se use, como con og-image.jpg
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og-image.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/firma/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Copias en *.workers.dev (la dirección de workers.dev y las vistas previas): fuera de Google
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

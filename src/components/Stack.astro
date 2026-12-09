@@ -1,4 +1,6 @@
 ---
+import { I18N } from "../scripts/i18n.js"
+import { stackHTML } from "../scripts/render.js"
 ---
 <section id="stack" class="sec">
   <div class="wrap">
@@ -6,6 +8,6 @@
       <h2 class="h2 reveal" data-i18n="stack.heading">Tecnologías</h2>
       <p class="stack-note reveal" data-d="1" data-i18n="stack.note">Lo que uso en el trabajo y en mis proyectos.</p>
     </div>
-    <div class="stack-groups" id="stack-groups"></div>
+    <div class="stack-groups" id="stack-groups" set:html={stackHTML(I18N.es)}></div>
   </div>
 </section>

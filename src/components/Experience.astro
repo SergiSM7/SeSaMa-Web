@@ -1,4 +1,6 @@
 ---
+import { I18N } from "../scripts/i18n.js"
+import { timelineHTML } from "../scripts/render.js"
 ---
 <section id="experience" class="sec">
   <div class="wrap">
@@ -20,7 +22,7 @@
           <th scope="col" data-i18n="experience.cols.desc">Funciones</th>
         </tr>
       </thead>
-      <tbody id="timeline"></tbody>
+      <tbody id="timeline" set:html={timelineHTML(I18N.es)}></tbody>
     </table>
   </div>
 </section>

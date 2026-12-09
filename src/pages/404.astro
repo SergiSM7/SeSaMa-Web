@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Nav from "../components/Nav.astro"
+import Footer from "../components/Footer.astro"
+import { I18N } from "../scripts/i18n.js"
+
+// Cloudflare la sirve, con estado 404, en cualquier dirección que no exista (not_found_handling en
+// wrangler.json). Fuera de Google y sin canonical. Los textos cambian de idioma como en las demás páginas
+const t = I18N.es.notFound
+---
+
+<Layout
+  noindex
+  canonical={false}
+  title={`${t.title} — Sergi Sagrera`}
+  description="Esta dirección no existe en sergisagrera.com."
+>
+  <Nav />
+  <main>
+    <section class="legal" id="not-found">
+      <div class="wrap">
+        <h1 class="h2" data-i18n="notFound.heading">{t.heading}</h1>
+        <p data-i18n="notFound.text">{t.text}</p>
+        <p style="margin-top:40px">
+          <a href="/" data-i18n="notFound.back">{t.back}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

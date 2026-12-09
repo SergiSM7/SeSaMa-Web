@@ -8,10 +8,11 @@ import Projects from "../components/Projects.astro"
 import Stack from "../components/Stack.astro"
 import Contact from "../components/Contact.astro"
 import Footer from "../components/Footer.astro"
+import { I18N } from "../scripts/i18n.js"
 ---
 
 <Layout
-  title="Sergi Sagrera — Full-stack Developer"
+  title={I18N.es.title}
   description="Portfolio y CV de Sergi Sagrera Madrona, desarrollador full-stack de Barcelona y Tech Frontend Manager en DECOWOOD®."
 >
   <Nav />
