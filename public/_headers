@@ -1,0 +1,20 @@
+# Cabeceras que Cloudflare añade a los archivos de la web. Cloudflare lee este archivo al
+# desplegar y no lo publica. Sin él, todo va con "max-age=0, must-revalidate": el navegador
+# vuelve a preguntar por cada archivo en cada visita.
+#
+# El HTML se queda así (max-age=0), para que cada publicación se vea al momento sin purgar nada.
+# Si dos reglas ponen Cache-Control al mismo archivo, Cloudflare junta los dos valores: por eso
+# estas rutas no se solapan.
+
+# CSS y JS de Astro: el nombre lleva un hash que cambia con el contenido. Un año
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fuentes: la versión va en el nombre (v22, v17). Un año
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Foto y capturas: no llevan hash, así que un día. Si sustituyes una con el mismo nombre, quien
+# ya la tenga puede tardar hasta un día en ver la nueva: mejor ponle otro nombre
+/assets/*
+  Cache-Control: public, max-age=86400
