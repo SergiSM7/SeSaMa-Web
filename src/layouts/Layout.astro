@@ -480,6 +480,10 @@ const ld = pageLd || Astro.url.pathname === "/" && {
         padding: 7px 9px;
         cursor: pointer;
         font-family: inherit;
+        /* fijo, como el resto del menú: con el tamaño por defecto de los botones crecía con la letra del
+           navegador y, con la letra grande, el botón del menú se salía de la pantalla. 10pt son 13,33 px,
+           ese tamaño por defecto: con la letra normal se ve igual que antes */
+        font-size: 10pt;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         transition: color 0.2s, background 0.2s;
@@ -532,8 +536,10 @@ const ld = pageLd || Astro.url.pathname === "/" && {
         padding-top: clamp(14px, 1.6vw, 22px);
         margin-bottom: clamp(36px, 5vw, 76px);
       }
+      /* el mínimo nunca pasa de 13,5vw (2,7rem justo a 320 px): con la letra del navegador grande,
+         «seleccionados» o «Technologies» no cabían y la página se desplazaba de lado */
       .h2 {
-        font-size: clamp(2.7rem, 7.8vw, 7.25rem);
+        font-size: clamp(min(2.7rem, 13.5vw), 7.8vw, 7.25rem);
         font-weight: 700;
         letter-spacing: -0.05em;
         line-height: 0.94;
@@ -553,6 +559,10 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       .legal p,
       .ck-text,
       .ck-row-d { text-wrap: pretty; }
+      /* con la letra del navegador muy grande en un móvil estrecho, una palabra que no cabe sola en la
+         línea (o dos unidas con espacio duro) se parte en vez de ensanchar la página */
+      .about-text p,
+      .legal p { overflow-wrap: break-word; }
 
       /* ============================================================
          HERO
@@ -776,8 +786,10 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       /* ============================================================
          SOBRE MÍ
          ============================================================ */
+      /* el mínimo, con tope en vw como en .h2: con la letra grande cabe en la pantalla y sigue siendo
+         mayor que el párrafo de debajo (con 9,5vw, a 280 px y con la letra a 24, quedaba igual o menor) */
       .about-heading {
-        font-size: clamp(1.9rem, 4.3vw, 3.9rem);
+        font-size: clamp(min(1.9rem, 10.5vw), 4.3vw, 3.9rem);
         font-weight: 500;
         letter-spacing: -0.035em;
         line-height: 1.06;
@@ -869,8 +881,10 @@ const ld = pageLd || Astro.url.pathname === "/" && {
         padding: clamp(18px, 2vw, 28px) 0 clamp(64px, 7vw, 112px);
       }
       .proj-item:last-child { padding-bottom: 0; }
+      /* como en .h2, el mínimo no pasa de 5 vw por cada rem (los dos coinciden a 320 px con la letra
+         a 16): con la letra grande, los títulos no se salen y guardan sus proporciones */
       .proj-name {
-        font-size: clamp(2.2rem, 5.6vw, 5.25rem);
+        font-size: clamp(min(2.2rem, 11vw), 5.6vw, 5.25rem);
         font-weight: 700;
         letter-spacing: -0.05em;
         line-height: 0.95;
@@ -1206,6 +1220,13 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       @media (max-height: 35em) {
         .case-data { position: static; }
       }
+      /* con la letra grande para el ancho (por debajo de 20em: 320 px con la letra a 16, 480 con 24), los
+         datos van en una sola columna: en dos, una palabra larga («desenvolupament») se salía de la suya
+         y llegaba casi a la de al lado */
+      @media (max-width: 19.99em) {
+        .case-facts { grid-template-columns: minmax(0, 1fr); }
+        .case-facts div:nth-child(2) { border-top: 1px solid var(--line); padding-top: 12px; }
+      }
       /* en el móvil, las tres ventanas miden unos 110 px (la barra ya no sale: no cabría) */
       @media (max-width: 720px) {
         .case-phones { gap: 10px; }
@@ -1244,7 +1265,9 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       }
       .stack-items {
         grid-column: 5 / 13;
-        font-size: clamp(1.4rem, 2.8vw, 2.5rem);
+        /* el mínimo, con tope en vw como los títulos: con la letra grande caben y siguen siendo mayores
+           que la nota de la sección */
+        font-size: clamp(min(1.4rem, 8.8vw), 2.8vw, 2.5rem);
         font-weight: 500;
         letter-spacing: -0.03em;
         line-height: 1.18;
@@ -1272,7 +1295,9 @@ const ld = pageLd || Astro.url.pathname === "/" && {
         display: inline-flex;
         align-items: baseline;
         gap: 0.3em;
-        font-size: clamp(1.7rem, 4.6vw, 4.3rem);
+        /* el mínimo nunca pasa de 7,5vw: con la letra del navegador grande, en el móvil el correo
+           ensanchaba la página y dejaba fuera el menú */
+        font-size: clamp(min(1.7rem, 7.5vw), 4.6vw, 4.3rem);
         font-weight: 700;
         letter-spacing: -0.04em;
         line-height: 1.05;
@@ -1498,7 +1523,12 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       @media (max-width: 359px) {
         .brand { white-space: normal; line-height: 1.05; }
         /* a 320 px el correo no cabía y la página se desplazaba de lado */
-        .mail-link { font-size: 1.45rem; }
+        .mail-link { font-size: min(1.45rem, 7.5vw); }
+      }
+      /* por debajo de 320 px (la pantalla exterior de algunos plegables), el botón del menú se salía */
+      @media (max-width: 319px) {
+        .lang button { padding: 7px 4px; }
+        .nav-tools { gap: 4px; }
       }
 
       /* ============================================================
@@ -1698,7 +1728,9 @@ const ld = pageLd || Astro.url.pathname === "/" && {
         white-space: nowrap;
       }
       .legal .ck-table tr:hover td { background: color-mix(in srgb, var(--fg) 3%, transparent); }
-      @media (max-width: 620px) {
+      /* en em (620 px con la letra a 16): con la letra grande, la tabla pasa antes a filas. Con el móvil
+         en horizontal y la letra a 24, en columnas ensanchaba la página */
+      @media (max-width: 38.75em) {
         .legal .ck-table, .legal .ck-table tbody, .legal .ck-table tr, .legal .ck-table td { display: block; }
         .legal .ck-table thead { display: none; }
         .legal .ck-table tr {
