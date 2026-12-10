@@ -76,8 +76,9 @@ export function projectsHTML(t) {
     if (p.url) links.push(`<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${t.projects.view}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     if (p.code) links.push(`<a class="proj-link" href="${p.code}" target="_blank" rel="noopener">${t.projects.code}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     // dirección de la barra: la web sin protocolo ni barra final, o github.com si solo hay código.
-    // Si no hay ninguna de las dos, el nombre del proyecto y sin candado
-    const domain = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : (p.code ? "github.com" : p.name);
+    // Si no hay ninguna de las dos, el nombre del proyecto y sin candado. Con address, la de la captura:
+    // la de Marta es de la web en castellano, aunque «Visitar web» lleve a la del idioma elegido
+    const domain = p.address || (p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : (p.code ? "github.com" : p.name));
     const lock = p.url || p.code ? LOCK : "";
     // captura larga que baja al pasar el ratón; si no hay, un texto en su lugar.
     // El texto alternativo describe la captura en el idioma elegido (el nombre ya está en el título)
