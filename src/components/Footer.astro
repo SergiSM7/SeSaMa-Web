@@ -5,7 +5,9 @@
     <div class="foot">
       <span>© <span id="year">2026</span> Sergi Sagrera Madrona</span>
       <span data-i18n="footer.built">Diseñada y programada por mí con Astro.</span>
-      <button class="ck-open" type="button" data-cookie-open data-i18n="footer.cookies">Cookies</button>
+      {/* enlace a la política para quien no tiene JavaScript; con JavaScript, app.js lo cambia por un
+          botón que abre las preferencias */}
+      <a class="ck-open" href="/cookies/" data-cookie-open data-i18n="footer.cookies">Cookies</a>
     </div>
   </div>
 </footer>

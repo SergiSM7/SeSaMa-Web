@@ -346,7 +346,11 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     if (typeof window.__gaValidConsent === "function") return window.__gaValidConsent();
     try { return JSON.parse(localStorage.getItem("ss-consent") || "null"); } catch (e) { return null; }
   }
+  // decisión que aplica la página: si se aceptó la analítica, o "" si aún no hay ninguna (banner abierto)
+  let decided = "";
   function initConsent() {
+    const prev = readConsent();
+    decided = prev ? !!prev.analytics : "";
     const banner = $("#cookie-banner");
     if (!banner) return;
     const prefs = $("#ck-prefs");
@@ -389,6 +393,7 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     };
 
     function apply(analytics) {
+      decided = !!analytics;
       try {
         localStorage.setItem("ss-consent", JSON.stringify({ analytics: !!analytics, ts: Date.now() }));
       } catch (e) {}
@@ -420,17 +425,29 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     });
     if (saveBtn) saveBtn.addEventListener("click", () => apply(toggle && toggle.checked));
 
-    // reabrir desde el pie de página; el foco pasa al banner (va primero en el HTML)
-    $$("[data-cookie-open]").forEach(el => el.addEventListener("click", (e) => {
-      e.preventDefault();
-      openPrefs();
-      show();
-      opener = el;
-      if (toggle) toggle.focus({ preventScroll: true });
-    }));
+    // reabrir desde el pie de página; el foco pasa al banner (va primero en el HTML). En el HTML,
+    // «Cookies» es un enlace a la política para quien no tiene JavaScript; aquí pasa a ser un botón,
+    // que es lo que hace: abrir las preferencias en la misma página. Así lo anuncian los lectores de
+    // pantalla y se abre también con la barra espaciadora
+    $$("[data-cookie-open]").forEach(link => {
+      const el = document.createElement("button");
+      el.type = "button";
+      [...link.attributes].forEach(a => { if (a.name !== "href") el.setAttribute(a.name, a.value); });
+      el.textContent = link.textContent;
+      // si ya tenía el foco (con Mayúsculas+Tab antes de que cargara este script), lo conserva
+      const focused = document.activeElement === link;
+      link.replaceWith(el);
+      if (focused) el.focus({ preventScroll: true });
+      el.addEventListener("click", () => {
+        openPrefs();
+        show();
+        opener = el;
+        if (toggle) toggle.focus({ preventScroll: true });
+      });
+    });
 
     // primera visita (sin decisión guardada) → mostrar banner
-    if (!readConsent()) show();
+    if (!prev) show();
   }
 
   /* ---------- INIT ---------- */
@@ -439,4 +456,37 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
   setTimeout(revealVisible, 200);
   typeHero();
   initConsent();
+
+  /* ---------- ATRÁS / ADELANTE ---------- */
+  // al volver con Atrás o Adelante, el navegador puede devolver la página tal como se dejó (bfcache),
+  // sin ejecutar nada. Si mientras tanto se ha cambiado el idioma, el tema o las cookies en otra
+  // página o en otra pestaña, lo que muestra ya no es lo guardado: se recarga para aplicarlo, y para
+  // cargar o no Google Analytics según la decisión nueva. Si no ha cambiado nada, o se ha cambiado y
+  // se ha vuelto a lo de antes, se queda como está
+  const outdated = () => {
+    try {
+      // solo cuenta lo que hay guardado: sin tema guardado, la página ya sigue el del sistema por su
+      // cuenta, y si el navegador no deja guardar, no hay nada nuevo que aplicar
+      const l = localStorage.getItem("ss-lang");
+      const t = localStorage.getItem("ss-theme");
+      const c = localStorage.getItem("ss-consent");
+      // de las cookies solo cuenta si se aceptó la analítica: la fecha cambia cada vez que se guarda,
+      // aunque se guarde lo mismo. Si ha caducado, readConsent() no la da y vuelve a salir el banner
+      const d = readConsent();
+      return !!(l && (I18N[l] ? l : "es") !== lang)
+        || !!(t && t !== html.getAttribute("data-theme"))
+        || !!(c && (d ? !!d.analytics : "") !== decided);
+    } catch (e) { return false; }
+  };
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    // un tema guardado en otra página manda sobre el del sistema, como al cargar
+    try { if (localStorage.getItem("ss-theme")) userPickedTheme = true; } catch (err) {}
+    // sin conexión, no: la recarga daría la página de error del navegador
+    if (navigator.onLine === false || !outdated()) return;
+    // sin la almohadilla (#about…): con ella, si el scroll guardado no cabe en la página recargada
+    // (ya sin el hueco del banner, o en inglés, que es más corta), el navegador salta a esa sección
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    location.reload();
+  });
 })();
