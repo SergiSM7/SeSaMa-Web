@@ -147,5 +147,62 @@ export const CASOS = {
         alt: ["A full-screen photo from [AGON]IA, with the logo and the menu button at the top and the title at the bottom", "The title “Proyectos”, a row of filters and the projects in a single column below", "The [AGON]IA title, the photo of the set and the start of the text below"]
       }
     }
+  },
+
+  tavola: {
+    name: "Tavola",
+    // fuera de Google (noindex y fuera del sitemap), como la de Marta: es la tienda de un cliente y
+    // hoy tavola.es es otra web, en otra plataforma
+    noindex: true,
+    home: "https://tavola.es/",
+    year: "2023 - 2026",
+    inLanguage: ["es"],
+    tech: ["PrestaShop", "PHP", "CSS", "JavaScript"],
+    og: "/assets/og-tavola.jpg",
+    // capturas de la tienda en PrestaShop: la de escritorio es la de la portada; la del móvil, de la
+    // copia del Internet Archive de mayo de 2025 (tavola.es ya no es esa tienda). Las de una categoría
+    // y una ficha, cuando haya una copia de la tienda: en el archivo no están sus fotos de producto
+    shots: {
+      inicio: { file: "/assets/shot-tavola.webp", w: 1706, address: "tavola.es" }
+    },
+    phones: [
+      { file: "/assets/shot-tavola-movil-inicio.webp", w: 600, address: "tavola.es" }
+    ],
+    layout: ["shot:inicio", "tienda", "tema", "phones", "detalles"],
+
+    // BORRADOR: el catalán y el inglés, cuando Sergi haya corregido el castellano; hasta entonces sale
+    // el castellano en los tres idiomas
+    es: {
+      title: "Tienda online de Tavola — Sergi Sagrera",
+      description: "Desarrollo y SEO de la tienda online de Tavola, una floristería de Barcelona: el paso de Shopify a PrestaShop, el catálogo y el tema.",
+      ogAlt: "La tienda online de Tavola en el ordenador y en el móvil",
+      url: "https://tavola.es/",
+      kind: "E-commerce · Floristería & Decoración",
+      role: "Desarrollo y SEO",
+      langs: "Castellano",
+      lead: "Tienda online de Tavola, una floristería de Barcelona que también vende menaje y decoración. A finales de 2023 la pasé de Shopify a PrestaShop, y después me encargué del catálogo, del diseño y del\u00a0SEO.",
+      sections: {
+        tienda: { h: "La tienda", p: [
+          "Vende ramos, flores en jarrón, centros de mesa y flor artificial, además de vajillas, cristalería, cubertería y textil de mesa. También tiene suscripciones semanales de flores y talleres.",
+          "El catálogo se recorre por tipo de producto (Flores, Menaje y Decoración), por ocasión (nacimientos, aniversarios, San\u00a0Valentín, Sant\u00a0Jordi o Navidad) y por precio. Las vajillas, además, se agrupan por colección."
+        ] },
+        tema: { h: "Cómo está hecha", p: [
+          "La tienda estaba en Shopify. A finales de 2023 la monté en PrestaShop y pasé a ella el catálogo de la anterior. Al principio usaba el tema por defecto de PrestaShop.",
+          "En 2025 le puse un tema comprado, Ceramic, de ThemeVolty, y lo adapté a Tavola: el logo, los colores, el menú y la portada.",
+          "Los ramos se venden en varios tamaños, de XS a XL. Cada tamaño es una combinación del mismo producto, con su precio, y la ficha da la medida del jarrón de cada uno."
+        ] },
+        detalles: { h: "Detalles", list: [
+          "Complementos para añadir al pedido: iniciales de madera, una pizarra o un código QR que lleva a una nota de voz para quien recibe las flores.",
+          "Las fichas tienen URL legibles, URL canónica y datos estructurados de producto y de migas de pan."
+        ] }
+      },
+      shots: {
+        inicio: { caption: "Portada: un carrusel de fotos a todo lo ancho y, debajo, los más vendidos.", alt: "Portada de Tavola: el logo y el menú arriba, la foto grande de un ramo de rosas y eucalipto y, debajo, cuatro ramos con su precio" }
+      },
+      phones: {
+        caption: "La portada en el móvil.",
+        alt: ["El logo de Tavola y el carrito arriba, el carrusel con la foto de un ramo y, debajo, las novedades, el boletín y el pie"]
+      }
+    }
   }
 };
