@@ -512,6 +512,13 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       .toggle svg { width: 17px; height: 17px; }
       .burger { display: none; }
       .burger svg { width: 18px; height: 18px; }
+      /* sin JavaScript: el menú no se queda fijo encima del texto (el fondo que lleva al bajar lo pone
+         app.js), y fuera los botones que solo funcionan con JS. Con JS, (scripting: none) no se cumple
+         nunca, ni mientras app.js aún no se ha ejecutado: no hay parpadeo */
+      @media (scripting: none) {
+        #nav { position: absolute; }
+        #lang, #themeBtn, #burger { display: none; }
+      }
 
       /* ============================================================
          REJILLA Y TÍTULOS

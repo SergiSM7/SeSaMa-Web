@@ -425,14 +425,26 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     });
     if (saveBtn) saveBtn.addEventListener("click", () => apply(toggle && toggle.checked));
 
-    // reabrir desde el pie de página; el foco pasa al banner (va primero en el HTML)
-    $$("[data-cookie-open]").forEach(el => el.addEventListener("click", (e) => {
-      e.preventDefault();
-      openPrefs();
-      show();
-      opener = el;
-      if (toggle) toggle.focus({ preventScroll: true });
-    }));
+    // reabrir desde el pie de página; el foco pasa al banner (va primero en el HTML). En el HTML,
+    // «Cookies» es un enlace a la política para quien no tiene JavaScript; aquí pasa a ser un botón,
+    // que es lo que hace: abrir las preferencias en la misma página. Así lo anuncian los lectores de
+    // pantalla y se abre también con la barra espaciadora
+    $$("[data-cookie-open]").forEach(link => {
+      const el = document.createElement("button");
+      el.type = "button";
+      [...link.attributes].forEach(a => { if (a.name !== "href") el.setAttribute(a.name, a.value); });
+      el.textContent = link.textContent;
+      // si ya tenía el foco (con Mayúsculas+Tab antes de que cargara este script), lo conserva
+      const focused = document.activeElement === link;
+      link.replaceWith(el);
+      if (focused) el.focus({ preventScroll: true });
+      el.addEventListener("click", () => {
+        openPrefs();
+        show();
+        opener = el;
+        if (toggle) toggle.focus({ preventScroll: true });
+      });
+    });
 
     // primera visita (sin decisión guardada) → mostrar banner
     if (!prev) show();
