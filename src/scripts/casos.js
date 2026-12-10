@@ -10,6 +10,9 @@
 export const CASOS = {
   "marta-rodriguez-rojas": {
     name: "Marta Rodríguez Rojas",
+    // fuera de Google (noindex y fuera del sitemap): es la web de otra persona y, al buscar su
+    // nombre, tiene que salir la suya y no esta página
+    noindex: true,
     // la web del proyecto en los datos estructurados. «Visitar web» lleva a la portada de cada idioma
     // (url en es, ca y en)
     home: "https://martarodriguezrojas.com/",

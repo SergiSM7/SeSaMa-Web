@@ -4,7 +4,8 @@ import robotsTxt from "astro-robots-txt"
 
 // https://astro.build/config
 export default defineConfig({
-  // robots.txt anuncia /sitemap.xml, que sale de src/pages/sitemap.xml.js (portada y páginas de proyecto)
+  // robots.txt anuncia /sitemap.xml, que sale de src/pages/sitemap.xml.js (la portada y las páginas de
+  // proyecto que van a Google)
   integrations: [robotsTxt({ sitemap: true, sitemapBaseFileName: "sitemap" })],
   site: 'https://sergisagrera.com/',
   // las páginas se publican como carpetas (/cookies/). Cloudflare redirige /cookies → /cookies/ con

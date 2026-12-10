@@ -14,6 +14,8 @@ export function getStaticPaths() {
 const slug = Astro.params.slug as keyof typeof CASOS
 const c = CASOS[slug]
 const t = c.es
+// fuera de Google si el proyecto lo pide (noindex en casos.js); el sitemap tampoco la incluye
+const noindex = "noindex" in c && c.noindex === true
 
 // Datos estructurados: esta página, la web del proyecto como obra de Sergi (creator) y la ruta
 // Inicio > proyecto. La persona y el sitio son los mismos de la portada (mismos @id)
@@ -61,7 +63,7 @@ const ld = {
 const data = JSON.stringify(c).replace(/</g, "\\u003c")
 ---
 
-<Layout title={t.title} description={t.description} image={c.og} imageAlt={t.ogAlt} ld={ld}>
+<Layout title={t.title} description={t.description} image={c.og} imageAlt={t.ogAlt} ld={ld} noindex={noindex}>
   <Nav />
   <main>
     <article class="case" id="case" set:html={caseHTML(c, "es", I18N.es)} />
