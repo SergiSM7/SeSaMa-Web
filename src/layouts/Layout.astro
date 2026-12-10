@@ -607,6 +607,9 @@ const ld = Astro.url.pathname === "/" && {
       }
       /* letras que aún no se han escrito: siguen en el DOM, pero no se ven */
       .hero .type-rest { opacity: 0; }
+      /* al tocar el nombre en el móvil (el guiño), sin el recuadro de resaltado: con las letras
+         transparentes, Chrome lo alargaba con una pestaña por debajo del nombre */
+      h1.hero { -webkit-tap-highlight-color: transparent; }
       /* hasta que app.js empieza a escribir (clase typing, del script del head), el nombre no se ve.
          Si app.js no llega, aparece a los 3 s */
       html.typing .hero .line { visibility: hidden; animation: heroShow 0s 3s forwards; }
@@ -961,6 +964,9 @@ const ld = Astro.url.pathname === "/" && {
         background: var(--bg-2);
         container-type: inline-size;
       }
+      /* el <picture> llena la ventana: la captura se coloca igual y Lighthouse no la cuenta como
+         imagen sin tamaño (mira la posición del <picture>, no la de la imagen) */
+      .proj-shot picture { position: absolute; inset: 0; }
       .proj-shot img {
         position: absolute;
         top: 0;

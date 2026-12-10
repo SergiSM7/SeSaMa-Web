@@ -30,13 +30,15 @@ export function timelineHTML(t) {
 }
 
 // Ancho de la ventana del proyecto: 90vw hasta 900 px, 52vw hasta 1000, 59vw hasta 1440 y 853 px
-// a partir de ahí (medido en Chrome). Las capturas grandes miden 1706 px, el doble de 853
+// a partir de ahí (medido en Chrome). Las capturas grandes miden 1706 px, el doble de 853 (las de
+// Daniel Esteban y ACF, 1200)
 const SHOT_SIZES = "(max-width: 900px) 90vw, (max-width: 1000px) 52vw, (max-width: 1440px) 59vw, 853px";
 
 // Cada captura está en WebP entera (p.shot, de p.shotW px de ancho, y a 853 px) y recortada a lo
 // que enseña la ventana (la parte de arriba, en 15:8): -arriba y -arriba-853. Con ratón, la captura
 // baja al pasar por encima y hace falta entera; en pantallas táctiles y con movimiento reducido no se
-// mueve, así que basta el recorte (en móvil, unos 120 KB en vez de 1,4 MB)
+// mueve, así que basta el recorte (en móvil, unos 125 KB en pantallas 2x y 230 KB en las de 3x, en vez
+// de 1,4 MB)
 function shotHTML(p) {
   const base = p.shot.replace(/\.webp$/, "");
   return `<picture>`
@@ -50,8 +52,9 @@ export function projectsHTML(t) {
   return t.projects.items.map((p) => {
     const links = [];
     // el nombre del proyecto va oculto dentro del enlace: los lectores de pantalla y los buscadores leen
-    // «Visitar web: DECOWOOD» y no cuatro «Visitar web» iguales
-    const who = `<span class="vh">: ${p.name}</span>`;
+    // «Visitar web (DECOWOOD®)» y no cuatro «Visitar web» iguales. Entre paréntesis y no con dos puntos:
+    // Chrome pone un espacio delante del texto oculto («Visitar web : …»)
+    const who = `<span class="vh"> (${p.name})</span>`;
     if (p.url) links.push(`<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${t.projects.view}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     if (p.code) links.push(`<a class="proj-link" href="${p.code}" target="_blank" rel="noopener">${t.projects.code}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     // dirección de la barra: la web sin protocolo ni barra final, o github.com si solo hay código.

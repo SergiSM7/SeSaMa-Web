@@ -210,7 +210,11 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
 
   function typeHero() {
     const { l1, em, bar } = heroEls();
-    if (!l1 || !em || !bar) return;
+    if (!l1 || !em || !bar) {
+      // sin portada (/cookies/, la 404) no hay nombre que escribir: fuera la clase del head
+      document.documentElement.classList.remove("typing");
+      return;
+    }
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       document.documentElement.classList.remove("typing");
