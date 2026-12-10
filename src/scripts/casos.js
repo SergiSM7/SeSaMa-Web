@@ -60,7 +60,7 @@ export const CASOS = {
           "En la parte pública, el JavaScript del tema está escrito a mano, sin librerías ni jQuery: el carrusel, los filtros, el visor de fotos y el cursor con la estrella del logo.",
           "Google\u00a0Analytics solo se carga si se aceptan las cookies, con Consent\u00a0Mode\u00a0v2. Rechazarlas cuesta un clic, igual que aceptarlas.",
           "El formulario de contacto guarda cada mensaje en el escritorio de WordPress y avisa por correo. Si el correo falla, el mensaje no se pierde.",
-          "Cada cambio del tema se publica con GitHub\u00a0Actions: se copia al servidor por SSH, se actualizan las reglas de las URL con WP-\u2060CLI y se comprueba que la portada responde."
+          "Cada cambio del tema se publica solo, con GitHub\u00a0Actions, y después se comprueba que la web responde."
         ] }
       },
       shots: {
@@ -97,7 +97,7 @@ export const CASOS = {
           "A la part pública, el JavaScript del tema està escrit a mà, sense biblioteques ni jQuery: el carrusel, els filtres, el visor de fotos i el cursor amb l'estrella del logotip.",
           "Google\u00a0Analytics només es carrega si s'accepten les cookies, amb Consent\u00a0Mode\u00a0v2. Rebutjar-les costa un clic, igual que\u00a0acceptar-les.",
           "El formulari de contacte desa cada missatge al tauler de WordPress i n'avisa per correu. Si el correu falla, el missatge no es perd.",
-          "Cada canvi del tema es publica amb GitHub\u00a0Actions: es copia al servidor per SSH, s'actualitzen les regles de les URL amb WP-\u2060CLI i es comprova que la portada respon."
+          "Cada canvi del tema es publica sol, amb GitHub\u00a0Actions, i després es comprova que la web respon."
         ] }
       },
       shots: {
@@ -134,7 +134,7 @@ export const CASOS = {
           "On the public site, the theme's JavaScript is handwritten, with no libraries or jQuery: the carousel, the filters, the photo viewer and the cursor with the star from the logo.",
           "Google\u00a0Analytics only loads if cookies are accepted, using Consent\u00a0Mode\u00a0v2. Rejecting them takes one click, the same as accepting.",
           "The contact form stores every message in the WordPress dashboard and sends an email notification. If the email fails, the message isn't lost.",
-          "Every change to the theme goes live through GitHub\u00a0Actions: it's copied to the server over SSH, the URL rules are refreshed with WP-\u2060CLI and the workflow checks that the home page responds."
+          "Every change to the theme goes live automatically through GitHub\u00a0Actions, which then checks that the site responds."
         ] }
       },
       shots: {
