@@ -5,16 +5,28 @@ import { I18N } from "../scripts/i18n.js"
 interface Props {
   title: string
   description: string
+  // imagen para compartir (JPEG de 1200×630) y su descripción
   image?: string
+  imageAlt?: string
   // páginas que no deben salir en Google, como la política de cookies
   noindex?: boolean
   // la 404 no lleva canonical: se sirve en cualquier dirección que no exista
   canonical?: boolean
+  // datos estructurados de la página (las de proyecto); la portada monta los suyos aquí abajo
+  ld?: object
 }
 
 // ?v=2: la imagen cambió en diciembre de 2026. Con otra URL, Facebook, WhatsApp y LinkedIn
 // descargan la nueva en vez de reutilizar la que tienen guardada. Súbelo si vuelve a cambiar
-const { description, title, image = "/og-image.jpg?v=2", noindex = false, canonical = true } = Astro.props
+const {
+  description,
+  title,
+  image = "/og-image.jpg?v=2",
+  imageAlt = "Sergi Sagrera, desarrollador full-stack en Barcelona. Portfolio y CV",
+  noindex = false,
+  canonical = true,
+  ld: pageLd,
+} = Astro.props
 
 // Preview al compartir (LinkedIn, WhatsApp, X…): las URLs deben ser absolutas
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
@@ -25,7 +37,7 @@ const imageURL = new URL(image, Astro.site)
 // ya se ve en la web: el puesto actual sale de la experiencia de i18n.js y las tecnologías, de su lista
 const home = new URL("/", Astro.site).href
 const job = I18N.es.experience.items[0]
-const ld = Astro.url.pathname === "/" && {
+const ld = pageLd || Astro.url.pathname === "/" && {
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -88,16 +100,17 @@ const ld = Astro.url.pathname === "/" && {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sergi Sagrera, desarrollador full-stack en Barcelona. Portfolio y CV" />
+    <meta property="og:image:alt" content={imageAlt} />
 
     {/* Twitter / X */}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
-    <meta name="twitter:image:alt" content="Sergi Sagrera, desarrollador full-stack en Barcelona. Portfolio y CV" />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-    {/* Datos estructurados (solo en la portada; se montan en el frontmatter) */}
+    {/* Datos estructurados: los de la portada se montan en el frontmatter; las páginas de proyecto
+        traen los suyos (ld) */}
     {ld && <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />}
 
     {/* Favicon «S.»: la S de Space Grotesk con el punto rojo. Google pide un icono cuadrado de un
@@ -911,16 +924,23 @@ const ld = Astro.url.pathname === "/" && {
       .proj-link:hover { color: var(--accent-text); }
       .proj-link .arr { transition: transform 0.3s var(--ease); }
       .proj-link:hover .arr { transform: translate(3px, -3px); }
-      /* ventana de navegador (puntos, candado y dirección) con la captura dentro */
-      .proj-media {
-        grid-column: 5 / 13;
-        grid-row: 1;
+      /* enlaces dentro de la web (la página del proyecto y la vuelta): la flecha va de lado */
+      .proj-link:hover .arr-in { transform: translateX(4px); }
+      .proj-link:hover .arr-back { transform: translateX(-4px); }
+      /* ventana de navegador (puntos, candado y dirección) con la captura dentro. Con página de
+         proyecto, la de la portada es un enlace a ella */
+      .proj-media,
+      .case-win {
         display: flex;
         flex-direction: column;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--bg-2);
+      }
+      .proj-media {
+        grid-column: 5 / 13;
+        grid-row: 1;
       }
       .browser-bar {
         display: flex;
@@ -956,6 +976,10 @@ const ld = Astro.url.pathname === "/" && {
       .browser-url svg { width: 11px; height: 11px; flex-shrink: 0; color: var(--accent-text); }
       /* si la dirección no cabe, se corta con puntos suspensivos */
       .browser-url span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      /* en las páginas de proyecto se corta por el principio: lo que distingue cada captura es el final
+         de la dirección (…/es/proyectos/agonia). La dirección no lleva signos al principio ni al final,
+         así que rtl no le cambia el orden */
+      .case-win .browser-url span { direction: rtl; text-align: left; }
       /* captura: al pasar el ratón baja despacio dentro de la ventana */
       .proj-shot {
         position: relative;
@@ -979,7 +1003,8 @@ const ld = Astro.url.pathname === "/" && {
         /* 53.333cqw = alto de la captura en la ventana (ancho / 1,875).
            También baja al llegar con el teclado a sus enlaces */
         .proj-item:hover .proj-shot img,
-        .proj-item:focus-within .proj-shot img { transform: translateY(calc(-100% + 53.333cqw)); }
+        .proj-item:focus-within .proj-shot img,
+        .case-win:hover .proj-shot img { transform: translateY(calc(-100% + 53.333cqw)); }
       }
       .proj-shot .ph {
         position: absolute;
@@ -989,6 +1014,197 @@ const ld = Astro.url.pathname === "/" && {
         font-family: var(--font-mono);
         font-size: 12px;
         color: var(--muted);
+      }
+
+      /* ============================================================
+         PÁGINA DE PROYECTO (/proyectos/…): el nombre a todo el ancho; los datos en las columnas
+         1-4, quietos al bajar, y el texto y las capturas de la 5 a la 12, como en la portada
+         ============================================================ */
+      .case { padding: clamp(120px, 16vw, 200px) 0 clamp(70px, 10vw, 120px); }
+      .case-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+        margin-bottom: clamp(16px, 1.8vw, 24px);
+        transition: color 0.25s;
+      }
+      .case-back:hover { color: var(--accent-text); }
+      .case-back .arr { transition: transform 0.3s var(--ease); }
+      .case-back:hover .arr { transform: translateX(-4px); }
+      .case-title {
+        border-top: 1px solid var(--line-2);
+        padding-top: clamp(14px, 1.6vw, 22px);
+        margin-bottom: clamp(36px, 5vw, 76px);
+      }
+      .case-body { align-items: start; row-gap: clamp(40px, 5vw, 72px); }
+      .case-lead {
+        grid-column: 5 / 13;
+        grid-row: 1;
+        font-size: clamp(1.15rem, 1.75vw, 1.5rem);
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+        max-width: 38ch;
+        text-wrap: pretty;
+      }
+      .case-data {
+        grid-column: 1 / 5;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: 104px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .case-facts { width: 100%; }
+      .case-facts div { padding: 12px 0; border-top: 1px solid var(--line); }
+      .case-facts div:first-child { border-top: 0; padding-top: 0; }
+      .case-facts dt {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .case-facts dd {
+        margin-top: 4px;
+        font-size: 0.98rem;
+        line-height: 1.45;
+        text-wrap: balance;
+      }
+      /* tecnologías: cada una en una pieza, separadas por « /» como las etiquetas */
+      .case-facts dd span { white-space: nowrap; }
+      .case-facts dd span:not(:last-child)::after {
+        content: "\00a0/";
+        color: var(--muted);
+      }
+      .case-main { grid-column: 5 / 13; grid-row: 2; min-width: 0; }
+      .case-main > * + * { margin-top: clamp(44px, 5.5vw, 80px); }
+      .case-sec h2 {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--fg-2);
+        margin-bottom: 14px;
+      }
+      .case-sec p,
+      .case-list li {
+        color: var(--fg-2);
+        font-size: 1.02rem;
+        line-height: 1.68;
+        max-width: 62ch;
+        text-wrap: pretty;
+      }
+      .case-sec p + p { margin-top: 1em; }
+      .case-list { list-style: none; }
+      .case-list li { padding: 12px 0; border-top: 1px solid var(--line); }
+      .case-list li:first-child { border-top: 0; padding-top: 0; }
+      .case-fig figcaption {
+        margin-top: 12px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+        max-width: 70ch;
+        text-wrap: pretty;
+      }
+      /* el móvil: tres ventanas estrechas, solo con la dirección */
+      .case-phones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--gap);
+      }
+      .case-phone {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--bg-2);
+        container-type: inline-size;
+      }
+      .case-phone .browser-bar { padding: 8px; }
+      .case-phone .browser-url { justify-content: center; padding: 4px 8px; font-size: 10.5px; }
+      /* si la dirección no cabe entera en la ventana del móvil (menos de 202 px: en el móvil y de 901 a
+         1100 px de ancho), sin barra */
+      @container (max-width: 202px) {
+        .case-phone .browser-bar { display: none; }
+      }
+      .phone-shot {
+        position: relative;
+        aspect-ratio: 390 / 844;
+        overflow: hidden;
+        background: var(--bg-2);
+        container-type: inline-size;
+      }
+      .phone-shot picture { position: absolute; inset: 0; }
+      .phone-shot img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        transition: transform 7.5s var(--ease);
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        /* 216.41cqw = alto de la captura en la ventana (ancho × 844 / 390) */
+        .case-phone:hover .phone-shot img { transform: translateY(calc(-100% + 216.41cqw)); }
+      }
+      .case-end {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px 32px;
+        margin-top: clamp(64px, 8vw, 120px);
+        padding-top: clamp(14px, 1.6vw, 22px);
+        border-top: 1px solid var(--line-2);
+      }
+      /* en escritorio, con la columna de datos quieta a la vista, «Visitar web» ya se ve: al final de la
+         página, solo la vuelta (con poco alto, la columna no se queda quieta y el enlace sí hace falta).
+         El alto va en em (1em es la letra que elige el usuario, 16 px por defecto): la columna crece con ella */
+      @media (min-width: 901px) and (min-height: 35.0625em) {
+        .case-end .proj-link[target="_blank"] { display: none; }
+      }
+      @media (max-width: 1000px) {
+        .case-data { grid-column: 1 / 6; }
+        .case-lead,
+        .case-main { grid-column: 6 / 13; }
+      }
+      /* una sola columna: la entradilla, la primera captura (que así se ve pronto, como en la portada),
+         los datos (en dos columnas, con las tecnologías a todo el ancho) y el resto. Con display:
+         contents, los bloques de .case-main pasan a la rejilla de .case-body y se pueden ordenar */
+      @media (max-width: 900px) {
+        .case-lead,
+        .case-data { grid-column: 1 / -1; grid-row: auto; }
+        .case-data { position: static; order: 1; }
+        .case-main { display: contents; }
+        .case-main > * { grid-column: 1 / -1; min-width: 0; }
+        .case-main > * + * { margin-top: 0; }
+        .case-main > :nth-child(n + 2) { order: 2; }
+        .case-facts {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: var(--gap);
+        }
+        .case-facts div:nth-child(2) { border-top: 0; padding-top: 0; }
+        .case-facts div:last-child { grid-column: 1 / -1; }
+      }
+      /* con poco alto (un móvil apaisado, una ventana baja), la columna de datos (unos 400 px con la letra
+         a 16 px, más 104 de margen) no cabe: no se queda quieta. En em, como el corte de arriba */
+      @media (max-height: 35em) {
+        .case-data { position: static; }
+      }
+      /* en el móvil, las tres ventanas miden unos 110 px (la barra ya no sale: no cabría) */
+      @media (max-width: 720px) {
+        .case-phones { gap: 10px; }
+        .case-phone { border-radius: 10px; }
       }
 
       /* ============================================================

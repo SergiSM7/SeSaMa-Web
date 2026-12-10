@@ -40,11 +40,26 @@ const SHOT_SIZES = "(max-width: 900px) 90vw, (max-width: 1000px) 52vw, (max-widt
 // mueve, así que basta el recorte (en móvil, unos 125 KB en pantallas 2x y 230 KB en las de 3x, en vez
 // de 1,4 MB)
 function shotHTML(p) {
-  const base = p.shot.replace(/\.webp$/, "");
+  return pictureHTML(p.shot, p.shotW, 853, SHOT_SIZES, p.img);
+}
+// la captura (file, de w px de ancho) también está a `small` px: file-<small>.webp, y los recortes
+// -arriba.webp y -arriba-<small>.webp. La primera de la página de proyecto se ve al entrar (en
+// escritorio es lo más grande, el LCP): sin lazy y con prioridad alta
+function pictureHTML(file, w, small, sizes, alt, lazy = true) {
+  const base = file.replace(/\.webp$/, "");
+  const load = lazy ? ' loading="lazy"' : ' fetchpriority="high"';
   return `<picture>`
-    + `<source media="(hover: none), (prefers-reduced-motion: reduce)" srcset="${base}-arriba-853.webp 853w, ${base}-arriba.webp ${p.shotW}w" sizes="${SHOT_SIZES}" />`
-    + `<img src="${p.shot}" srcset="${base}-853.webp 853w, ${p.shot} ${p.shotW}w" sizes="${SHOT_SIZES}" alt="${p.img}" loading="lazy" decoding="async" />`
+    + `<source media="(hover: none), (prefers-reduced-motion: reduce)" srcset="${base}-arriba-${small}.webp ${small}w, ${base}-arriba.webp ${w}w" sizes="${sizes}" />`
+    + `<img src="${file}" srcset="${base}-${small}.webp ${small}w, ${file} ${w}w" sizes="${sizes}" alt="${alt}"${load} decoding="async" />`
     + `</picture>`;
+}
+
+// barra de la ventana: puntos, candado y dirección (sin protocolo ni barra final)
+const LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`;
+function barHTML(address, dots = true) {
+  return `<div class="browser-bar" aria-hidden="true">`
+    + (dots ? `<div class="browser-dots"><span></span><span></span><span></span></div>` : "")
+    + `<div class="browser-url">${LOCK}<span>${address}</span></div></div>`;
 }
 
 // proyectos: nombre grande, datos en columna y captura grande en una ventana de navegador
@@ -55,14 +70,15 @@ export function projectsHTML(t) {
     // «Visitar web (DECOWOOD®)» y no cuatro «Visitar web» iguales. Entre paréntesis y no con dos puntos:
     // Chrome pone un espacio delante del texto oculto («Visitar web : …»)
     const who = `<span class="vh"> (${p.name})</span>`;
+    // con página propia (/proyectos/<page>/), su enlace va primero
+    const page = p.page ? `/proyectos/${p.page}/` : "";
+    if (page) links.push(`<a class="proj-link" href="${page}">${t.projects.case}${who}<span class="arr arr-in" aria-hidden="true">→</span></a>`);
     if (p.url) links.push(`<a class="proj-link" href="${p.url}" target="_blank" rel="noopener">${t.projects.view}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     if (p.code) links.push(`<a class="proj-link" href="${p.code}" target="_blank" rel="noopener">${t.projects.code}${who}<span class="arr" aria-hidden="true">↗</span></a>`);
     // dirección de la barra: la web sin protocolo ni barra final, o github.com si solo hay código.
     // Si no hay ninguna de las dos, el nombre del proyecto y sin candado
     const domain = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : (p.code ? "github.com" : p.name);
-    const lock = p.url || p.code
-      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`
-      : "";
+    const lock = p.url || p.code ? LOCK : "";
     // captura larga que baja al pasar el ratón; si no hay, un texto en su lugar.
     // El texto alternativo describe la captura en el idioma elegido (el nombre ya está en el título)
     const media = p.shot ? shotHTML(p) : `<span class="ph">${p.img}</span>`;
@@ -76,13 +92,17 @@ export function projectsHTML(t) {
               <p class="proj-tags">${p.tags.map(x => `<span>${x}</span>`).join(" ")}</p>
               ${links.length ? `<div class="proj-links">${links.join("")}</div>` : ""}
             </div>
-            <div class="proj-media">
+            ${page
+              // con página propia, la ventana también lleva a ella (con el ratón o el dedo). Fuera del
+              // tabulador y de los lectores de pantalla: «Ver proyecto» ya lleva a la misma página
+              ? `<a class="proj-media" href="${page}" tabindex="-1" aria-hidden="true">`
+              : `<div class="proj-media">`}
               <div class="browser-bar" aria-hidden="true">
                 <div class="browser-dots"><span></span><span></span><span></span></div>
                 <div class="browser-url">${lock}<span>${domain}</span></div>
               </div>
               <div class="proj-shot">${media}</div>
-            </div>
+            ${page ? "</a>" : "</div>"}
           </div>
         </article>`;
   }).join("");
@@ -95,6 +115,84 @@ export function stackHTML(t) {
           <h3>${g.title}</h3>
           <p class="stack-items">${g.items.map(x => `<span>${x}</span>`).join(" ")}</p>
         </div>`).join("");
+}
+
+// página de proyecto (/proyectos/<slug>/). c sale de casos.js (datos y textos en los tres idiomas),
+// l es el idioma y t, los textos de i18n.js. Como en la portada, los datos van en las columnas 1-4 y
+// el texto y las capturas de la 5 a la 12; las ventanas y sus capturas son las de los proyectos.
+// Las del móvil se ven, como mucho, a 266 px: tres en la columna de 853 px
+const PHONE_SIZES = "(max-width: 900px) 29vw, (max-width: 1000px) 16vw, (max-width: 1440px) 18vw, 266px";
+
+export function caseHTML(c, l, t) {
+  const x = c[l] || c.es;
+  const u = t.caseUI;
+  // sin textos en este idioma salen los de castellano: solo ellos llevan lang="es" (las etiquetas de
+  // i18n.js siguen en el idioma elegido)
+  const langEs = c[l] ? "" : ' lang="es"';
+  // «Visitar web»: la portada de la web en el idioma elegido
+  const site = `<a class="proj-link" href="${x.url || c.es.url}" target="_blank" rel="noopener">${t.projects.view}<span class="vh"> (${c.name})</span><span class="arr" aria-hidden="true">↗</span></a>`;
+  // las tecnologías, al final: en el móvil los datos van en dos columnas y ellas, a todo el ancho
+  const facts = [
+    [u.year, c.year],
+    [u.kind, x.kind, langEs],
+    [u.role, x.role, langEs],
+    [u.langs, x.langs, langEs],
+    [u.tech, c.tech.map(s => `<span>${s}</span>`).join(" ")]
+  ].map(([k, v, a = ""]) => `<div><dt>${k}</dt><dd${a}>${v}</dd></div>`).join("");
+
+  // la primera captura se ve al entrar: sin lazy y sin la entrada al hacer scroll
+  let first = true;
+  const blocks = c.layout.map((key) => {
+    if (key.startsWith("shot:")) {
+      const id = key.slice(5), s = c.shots[id], cap = x.shots[id];
+      const html = `
+            <figure class="case-fig${first ? "" : " reveal"}">
+              <div class="case-win">${barHTML(s.address)}<div class="proj-shot">${pictureHTML(s.file, s.w, 853, SHOT_SIZES, cap.alt, !first)}</div></div>
+              <figcaption>${cap.caption}</figcaption>
+            </figure>`;
+      first = false;
+      return html;
+    }
+    if (key === "phones") {
+      const phones = c.phones.map((s, i) =>
+        `<div class="case-phone">${barHTML(s.address, false)}<div class="phone-shot">${pictureHTML(s.file, s.w, s.w / 2, PHONE_SIZES, x.phones.alt[i])}</div></div>`
+      ).join("");
+      return `
+            <figure class="case-fig reveal">
+              <div class="case-phones">${phones}</div>
+              <figcaption>${x.phones.caption}</figcaption>
+            </figure>`;
+    }
+    // apartado de texto: título y párrafos, o una lista
+    const s = x.sections[key];
+    const body = s.list
+      ? `<ul class="case-list">${s.list.map(li => `<li>${li}</li>`).join("")}</ul>`
+      : s.p.map(p => `<p>${p}</p>`).join("");
+    return `
+            <section class="case-sec reveal">
+              <h2>${s.h}</h2>
+              ${body}
+            </section>`;
+  }).join("");
+
+  return `
+      <div class="wrap">
+        <a class="case-back" href="/#projects"><span class="arr" aria-hidden="true">←</span>${u.back}</a>
+        <h1 class="h2 case-title">${c.name}</h1>
+        <div class="case-body grid">
+          <p class="case-lead"${langEs}>${x.lead}</p>
+          <div class="case-data">
+            <dl class="case-facts">${facts}</dl>
+            <div class="proj-links">${site}</div>
+          </div>
+          <div class="case-main"${langEs}>${blocks}
+          </div>
+        </div>
+        <div class="case-end">
+          <a class="proj-link" href="/#projects"><span class="arr arr-back" aria-hidden="true">←</span>${t.projects.heading}</a>
+          ${site}
+        </div>
+      </div>`;
 }
 
 // tabla de la política de cookies (solo en /cookies/)

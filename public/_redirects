@@ -6,3 +6,7 @@
 /assets/shot-tavola.png /assets/shot-tavola.webp 301
 /assets/shot-danielesteban.jpg /assets/shot-danielesteban.webp 301
 /assets/shot-acf.png /assets/shot-acf.webp 301
+# /proyectos/ no tiene página propia (solo las de cada proyecto): lleva a los proyectos de la portada.
+# 302 y no 301, para que ningún navegador la guarde si algún día /proyectos/ tiene página
+/proyectos/ /#projects 302
+/proyectos /#projects 302

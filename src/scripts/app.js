@@ -2,7 +2,7 @@
    Sergi Sagrera — Portfolio · app.js
    ============================================================ */
 import { I18N } from "./i18n.js";
-import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } from "./render.js";
+import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, caseHTML } from "./render.js";
 
 (function () {
   "use strict";
@@ -53,6 +53,14 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
   try { lang = localStorage.getItem("ss-lang") || "es"; } catch (e) {}
   if (!I18N[lang]) lang = "es";
 
+  // página de proyecto: sus textos en los tres idiomas vienen en un JSON de la propia página
+  // (casos.js), así no pesan en las demás
+  const caseData = (() => {
+    const el = $("#case-data");
+    if (!el) return null;
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  })();
+
   function renderDynamic(t) {
     const mq = $("#marquee");
     if (mq) mq.innerHTML = marqueeHTML(t);
@@ -64,6 +72,8 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
     if (sg) sg.innerHTML = stackHTML(t);
     const ckRows = $("#cookie-rows");
     if (ckRows && t.cookiesPage) ckRows.innerHTML = cookieRowsHTML(t);
+    const cs = $("#case");
+    if (cs && caseData) cs.innerHTML = caseHTML(caseData, lang, t);
   }
   // idioma en el que viene pintado el HTML (Astro lo genera en castellano con render.js)
   let painted = html.getAttribute("lang") || "es";
@@ -83,9 +93,10 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } fr
       const val = get(t, el.getAttribute("data-i18n-aria"));
       if (val != null) el.setAttribute("aria-label", val);
     });
-    // título de la pestaña en el idioma elegido: /cookies/, la página 404 y la portada
+    // título de la pestaña en el idioma elegido: /cookies/, la página 404, las de proyecto y la portada
     if ($("#cookie-rows") && t.cookiesPage) document.title = `${t.cookiesPage.title} — Sergi Sagrera`;
     else if ($("#not-found") && t.notFound) document.title = `${t.notFound.title} — Sergi Sagrera`;
+    else if (caseData) document.title = (caseData[l] || caseData.es).title;
     else if ($("#hero") && t.title) document.title = t.title;
     if (l !== painted) { renderDynamic(t); painted = l; }
     observeReveals();

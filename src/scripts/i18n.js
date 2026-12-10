@@ -45,9 +45,11 @@ export const I18N = {
       heading: "Proyectos seleccionados",
       view: "Visitar web",
       code: "Ver código",
+      // proyectos con página propia (page): /proyectos/<page>/
+      case: "Ver proyecto",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.webp", shotW: 1200, kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma que diseñé y programé para el artista visual Daniel Esteban. Tema de WordPress a medida y un diseño sobrio que deja todo el protagonismo a la obra.", tags: ["Diseño web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Artista escénica", year: "2026", desc: "Web portfolio multiidioma que diseñé y programé para Marta Rodríguez Rojas, artista de escenografía, vestuario, iluminación y arte digital. Diseño limpio centrado en mostrar la obra visual.", tags: ["Diseño web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "Marta Rodríguez Rojas", page: "marta-rodriguez-rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Artista escénica", year: "2026", desc: "Web portfolio multiidioma que diseñé y programé para Marta Rodríguez Rojas, artista de escenografía, vestuario, iluminación y arte digital. Diseño limpio centrado en mostrar la obra visual.", tags: ["Diseño web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", shotW: 1706, kind: "E-commerce · Mobiliario & decoración", year: "2020 - 2026", desc: "Desarrollo y mantenimiento full-\u2060stack de la web de DECOWOOD®, marca de mobiliario y decoración para el hogar. Nuevas funcionalidades, adaptación de plantillas, optimización de rendimiento y SEO técnico on-\u2060page.", tags: ["Full-stack", "SEO técnico", "Rendimiento", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
         { name: "Tavola", shot: "/assets/shot-tavola.webp", shotW: 1706, kind: "E-commerce · Floristería & Decoración", year: "2024 - 2025", desc: "Tienda online de floristería y decoración en Barcelona. Catálogo de ramos, centros de mesa, plantas y talleres, con desarrollo responsive y SEO técnico para mejorar el posicionamiento.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es/", img: "Tavola — tienda online" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.webp", shotW: 1200, kind: "Módulo PrestaShop · Open source", year: "2023", desc: "Módulo de PrestaShop que permite crear campos personalizados para productos, categorías y otros elementos del back-\u2060office. Construido con PHP y Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — módulo PrestaShop" }
@@ -115,7 +117,9 @@ export const I18N = {
       heading: "Esta página no existe",
       text: "Puede que la dirección esté mal escrita o que la página se haya movido.",
       back: "Volver al inicio"
-    }
+    },
+    // páginas de proyecto (/proyectos/…): las etiquetas. Los textos de cada una están en casos.js
+    caseUI: { back: "Proyectos", year: "Año", kind: "Tipo", role: "Qué hice", tech: "Tecnologías", langs: "Idiomas" }
   },
 
   ca: {
@@ -156,9 +160,10 @@ export const I18N = {
       heading: "Projectes seleccionats",
       view: "Visitar web",
       code: "Veure codi",
+      case: "Veure projecte",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.webp", shotW: 1200, kind: "Portfolio · Artista visual", year: "2026", desc: "Web portfolio multiidioma que vaig dissenyar i programar per a l'artista visual Daniel Esteban. Tema de WordPress a mida i un disseny sobri que deixa tot el protagonisme a l'obra.", tags: ["Disseny web", "WordPress", "Multiidioma", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Artista escènica", year: "2026", desc: "Web portfolio multiidioma que vaig dissenyar i programar per a la Marta Rodríguez Rojas, artista d'escenografia, vestuari, il·luminació i art digital. Disseny net centrat a mostrar l'obra visual.", tags: ["Disseny web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "Marta Rodríguez Rojas", page: "marta-rodriguez-rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Artista escènica", year: "2026", desc: "Web portfolio multiidioma que vaig dissenyar i programar per a la Marta Rodríguez Rojas, artista d'escenografia, vestuari, il·luminació i art digital. Disseny net centrat a mostrar l'obra visual.", tags: ["Disseny web", "Multiidioma", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", shotW: 1706, kind: "E-commerce · Mobiliari & decoració", year: "2020 - 2026", desc: "Desenvolupament i manteniment full-\u2060stack del web de DECOWOOD®, marca de mobiliari i decoració per a la llar. Noves funcionalitats, adaptació de plantilles, optimització de rendiment i SEO tècnic on-\u2060page.", tags: ["Full-stack", "SEO tècnic", "Rendiment", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — web" },
         { name: "Tavola", shot: "/assets/shot-tavola.webp", shotW: 1706, kind: "E-commerce · Floristeria & Decoració", year: "2024 - 2025", desc: "Botiga online de floristeria i decoració a Barcelona. Catàleg de rams, centres de taula, plantes i tallers, amb desenvolupament responsive i SEO tècnic per millorar el posicionament.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es/", img: "Tavola — botiga online" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.webp", shotW: 1200, kind: "Mòdul PrestaShop · Open source", year: "2023", desc: "Mòdul de PrestaShop que permet crear camps personalitzats per a productes, categories i altres elements del back-\u2060office. Construït amb PHP i Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — mòdul PrestaShop" }
@@ -226,7 +231,8 @@ export const I18N = {
       heading: "Aquesta pàgina no existeix",
       text: "Potser l'adreça està mal escrita o la pàgina s'ha mogut.",
       back: "Tornar a l'inici"
-    }
+    },
+    caseUI: { back: "Projectes", year: "Any", kind: "Tipus", role: "Què vaig fer", tech: "Tecnologies", langs: "Idiomes" }
   },
 
   en: {
@@ -267,9 +273,10 @@ export const I18N = {
       heading: "Selected work",
       view: "Visit site",
       code: "View code",
+      case: "View project",
       items: [
         { name: "Daniel Esteban", shot: "/assets/shot-danielesteban.webp", shotW: 1200, kind: "Portfolio · Visual artist", year: "2026", desc: "Multilingual portfolio website I designed and built for visual artist Daniel Esteban. A custom WordPress theme with a restrained design that lets the work take center stage.", tags: ["Web design", "WordPress", "Multilingual", "Portfolio"], url: "https://danielesteban.cat/", img: "Daniel Esteban — portfolio" },
-        { name: "Marta Rodríguez Rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Stage artist", year: "2026", desc: "Multilingual portfolio website I designed and built for Marta Rodríguez Rojas, an artist working in scenography, costume, lighting and digital art. A clean design focused on her visual work.", tags: ["Web design", "Multilingual", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
+        { name: "Marta Rodríguez Rojas", page: "marta-rodriguez-rojas", shot: "/assets/shot-marta.webp", shotW: 1706, kind: "Portfolio · Stage artist", year: "2026", desc: "Multilingual portfolio website I designed and built for Marta Rodríguez Rojas, an artist working in scenography, costume, lighting and digital art. A clean design focused on her visual work.", tags: ["Web design", "Multilingual", "Portfolio"], url: "https://martarodriguezrojas.com/es/", img: "Marta R. Rojas — portfolio" },
         { name: "DECOWOOD®", shot: "/assets/shot-decowood.webp", shotW: 1706, kind: "E-commerce · Furniture & home decor", year: "2020 - 2026", desc: "Full-\u2060stack development and maintenance of the DECOWOOD® website, a furniture and home-\u2060decor brand. New features, template adaptation, performance optimization and technical on-\u2060page SEO.", tags: ["Full-stack", "Technical SEO", "Performance", "E-commerce"], url: "https://decowood.com/es/", img: "DECOWOOD® — site" },
         { name: "Tavola", shot: "/assets/shot-tavola.webp", shotW: 1706, kind: "E-commerce · Florist & Decor", year: "2024 - 2025", desc: "Online florist and home-\u2060decor store in Barcelona. A catalog of bouquets, centerpieces, plants and workshops, with responsive development and technical SEO to improve its rankings.", tags: ["PrestaShop", "PHP", "Responsive", "SEO"], url: "https://tavola.es/", img: "Tavola — online store" },
         { name: "Advanced Custom Fields", shot: "/assets/shot-acf.webp", shotW: 1200, kind: "PrestaShop module · Open source", year: "2023", desc: "A PrestaShop module to create custom fields for products, categories and other back-\u2060office elements. Built with PHP and Vue.js.", tags: ["PHP", "Vue.js", "PrestaShop"], img: "ACF — PrestaShop module" }
@@ -337,7 +344,8 @@ export const I18N = {
       heading: "This page doesn't exist",
       text: "The address may be mistyped, or the page may have moved.",
       back: "Back to home"
-    }
+    },
+    caseUI: { back: "Projects", year: "Year", kind: "Type", role: "My role", tech: "Technologies", langs: "Languages" }
   }
 };
 
