@@ -1,0 +1,8 @@
+# Redirecciones de Cloudflare. Como _headers, se lee al desplegar y no se publica.
+# Capturas que antes eran PNG o JPEG y ahora son WebP: quien tenga la dirección antigua (Google
+# Imágenes, un enlace guardado) llega a la nueva en vez de a un 404
+/assets/shot-decowood.png /assets/shot-decowood.webp 301
+/assets/shot-marta.png /assets/shot-marta.webp 301
+/assets/shot-tavola.png /assets/shot-tavola.webp 301
+/assets/shot-danielesteban.jpg /assets/shot-danielesteban.webp 301
+/assets/shot-acf.png /assets/shot-acf.webp 301

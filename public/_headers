@@ -1,0 +1,68 @@
+# Cabeceras que Cloudflare añade a las respuestas de la web. Cloudflare lee este archivo al
+# desplegar y no lo publica (/_headers da 404). Sin él, todo va con "max-age=0, must-revalidate":
+# el navegador vuelve a preguntar por cada archivo en cada visita.
+#
+# El HTML no lleva regla y se queda con max-age=0: cada publicación se ve al momento sin purgar
+# nada, y nadie carga un HTML viejo que pida archivos de /_astro/ que ya no existen.
+# Si dos reglas ponen la misma cabecera, Cloudflare junta los valores con comas: por eso
+# Cache-Control solo va en rutas que no se solapan, y /* no lo lleva.
+# HSTS no va aquí: se activa en el panel de Cloudflare (SSL/TLS > Edge Certificates).
+
+# Todas las respuestas. Protección básica (sin iframes de otras webs, sin <base> ni <object>
+# ajenos, sin cámara ni micrófono…) y Vary, para que una caché intermedia no sirva la versión
+# comprimida a quien no la entiende
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Vary: Accept-Encoding
+
+# CSS y JS de Astro: el nombre lleva un hash que cambia con el contenido. Un año
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fuentes: la versión va en el nombre (v22, v17). Un año
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Archivos sin hash en el nombre: un día sin preguntar y, después, hasta una semana con la copia
+# guardada mientras el navegador comprueba en segundo plano si hay una nueva. Si sustituyes uno
+# con el mismo nombre, quien ya lo tenga puede verlo viejo hasta un día (más una visita): para que
+# se vea al momento, cambia el nombre o añade ?v=2 donde se use, como con og-image.jpg
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/og-image.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Iconos y manifest. Chrome usa favicon.ico (no el SVG) y pide site.webmanifest en cada página
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/favicon-96x96.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/site.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/web-app-manifest-192x192.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/web-app-manifest-512x512.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/firma/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Copias en *.workers.dev (la dirección de workers.dev y las vistas previas): fuera de Google
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

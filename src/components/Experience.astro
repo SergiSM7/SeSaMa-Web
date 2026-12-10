@@ -1,9 +1,28 @@
 ---
+import { I18N } from "../scripts/i18n.js"
+import { timelineHTML } from "../scripts/render.js"
 ---
 <section id="experience" class="sec">
   <div class="wrap">
-    <div class="seclabel reveal"><span data-i18n="experience.label">Experiencia</span></div>
-    <h2 class="h2 reveal" data-i18n="experience.heading" style="margin-bottom:54px">Trayectoria</h2>
-    <div class="xp-list" id="timeline"></div>
+    <div class="sec-head">
+      <h2 class="h2 reveal" data-i18n="experience.heading">Trayectoria</h2>
+    </div>
+    <table class="xp-table reveal">
+      <colgroup>
+        <col class="c-dates" />
+        <col class="c-company" />
+        <col class="c-role" />
+        <col class="c-desc" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="experience.cols.dates">Fechas</th>
+          <th scope="col" data-i18n="experience.cols.company">Empresa</th>
+          <th scope="col" data-i18n="experience.cols.role">Puesto</th>
+          <th scope="col" data-i18n="experience.cols.desc">Funciones</th>
+        </tr>
+      </thead>
+      <tbody id="timeline" set:html={timelineHTML(I18N.es)}></tbody>
+    </table>
   </div>
 </section>

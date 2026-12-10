@@ -1,27 +1,45 @@
 ---
+import { I18N } from "../scripts/i18n.js"
+import { marqueeHTML } from "../scripts/render.js"
 ---
 <section id="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-glow" id="heroGlow"></div>
   <div class="wrap hero-inner">
-    <div class="hero-top">
-      <span class="status"><span class="live"></span><span data-i18n="hero.role">Full-stack Developer</span></span>
-      <span class="hero-role" data-i18n="hero.status">Barcelona · +5 años</span>
+    <div class="hero-meta">
+      <span data-i18n="hero.role">Full-stack Developer</span>
+      <span data-i18n="hero.status">Barcelona · +7 años</span>
     </div>
-    <h1 class="hero">
-      <span class="linewrap"><span class="line">Sergi</span></span>
-      <span class="linewrap"><span class="line"><em>Sagrera<span class="cursor-bar"></span></em></span></span>
-    </h1>
-    <div class="hero-bottom">
-      <p class="hero-tagline" data-i18n="hero.tagline">Desarrollador full-stack de Barcelona. Creo aplicaciones web a medida y optimizo tiendas online, del front-end a la lógica interna.</p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary" data-magnet><span data-i18n="hero.ctaPrimary">Ver proyectos</span><span class="arr">→</span></a>
-        <a href="#about" class="btn btn-ghost" data-magnet><span data-i18n="hero.ctaSecondary">Sobre mí</span></a>
+    <div class="hero-main">
+      <h1 class="hero">
+        <span class="linewrap"><span class="line">Sergi</span></span>
+        <span class="linewrap"><span class="line"><em>Sagrera<span class="cursor-bar"></span></em></span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-tagline" data-i18n="hero.tagline">Soy desarrollador full-&#8288;stack de Barcelona. Me encargo del desarrollo web de DECOWOOD® y por mi cuenta he hecho tiendas online y portfolios de artistas.</p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary"><span data-i18n="hero.ctaPrimary">Ver proyectos</span><span class="arr" aria-hidden="true">→</span></a>
+          <a href="#about" class="btn btn-ghost"><span data-i18n="hero.ctaSecondary">Sobre mí</span></a>
+        </div>
       </div>
     </div>
+    {/* La foto es lo más grande del primer pantallazo (el LCP): WebP en tres anchos, y el navegador
+        elige el que necesita según el tamaño de la caja y la densidad de la pantalla. En móvil la caja
+        mide el 66 % del ancho sin los márgenes de los lados (20 px cada uno; algo más por encima de
+        400 px), hasta 300px; en escritorio mide --photo-w (hasta 420px) pero la foto cubre hasta 1,8
+        veces ese alto, así que se pinta hasta 1,44 veces más ancha (43vw, 605px).
+        sergi.jpeg (el original) se queda en public para el JSON-LD y las direcciones antiguas */}
+    <figure class="hero-photo">
+      <img
+        src="/assets/sergi-840.webp"
+        srcset="/assets/sergi-480.webp 480w, /assets/sergi-840.webp 840w, /assets/sergi-1280.webp 1280w"
+        sizes="(max-width: 720px) min(calc((100vw - 40px) * .66), 300px), min(43vw, 605px)"
+        alt="Sergi Sagrera"
+        width="1280"
+        height="1600"
+        fetchpriority="high"
+      />
+    </figure>
   </div>
-  <div class="scrollcue"><span data-i18n="hero.scroll">Desliza</span><span class="bar"></span></div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+<!-- CINTA -->
+<div class="marquee" aria-hidden="true" data-nosnippet><div class="marquee-track" id="marquee" set:html={marqueeHTML(I18N.es)}></div></div>

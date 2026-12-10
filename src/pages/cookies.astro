@@ -2,57 +2,66 @@
 import Layout from "../layouts/Layout.astro"
 import Nav from "../components/Nav.astro"
 import Footer from "../components/Footer.astro"
+import { I18N } from "../scripts/i18n.js"
+import { cookieRowsHTML } from "../scripts/render.js"
 ---
 
 <Layout
+  noindex
   title="Política de cookies — Sergi Sagrera"
   description="Política de cookies de sergisagrera.com: qué cookies se usan, con qué finalidad y cómo gestionarlas o retirar el consentimiento."
 >
   <Nav />
-  <section class="legal">
-    <div class="wrap">
-      <h1 class="h2" data-i18n="cookiesPage.title">Política de cookies</h1>
-      <p class="updated" data-i18n="cookiesPage.updated"></p>
-      <p class="intro" data-i18n="cookiesPage.intro"></p>
+  {/* los textos en castellano están también aquí para que la política se lea sin JavaScript */}
+  <main>
+    <section class="legal">
+      <div class="wrap">
+        <h1 class="h2" data-i18n="cookiesPage.title">Política de cookies</h1>
+        <p class="updated" data-i18n="cookiesPage.updated">Última actualización: diciembre de 2026</p>
+        <p class="intro" data-i18n="cookiesPage.intro">Esta política explica qué son las cookies, cuáles utiliza este sitio web y cómo puedes gestionarlas o retirar tu consentimiento.</p>
 
-      <h2 data-i18n="cookiesPage.responsibleTitle">Responsable</h2>
-      <p data-i18n="cookiesPage.responsibleText"></p>
+        <h2 data-i18n="cookiesPage.responsibleTitle">Responsable</h2>
+        <p data-i18n="cookiesPage.responsibleText">El responsable del tratamiento de los datos es Sergi Sagrera (sergisagrera.com). Para cualquier consulta puedes escribir a hola@sergisagrera.com.</p>
 
-      <h2 data-i18n="cookiesPage.s1Title">¿Qué son las cookies?</h2>
-      <p data-i18n="cookiesPage.s1Text"></p>
+        <h2 data-i18n="cookiesPage.s1Title">¿Qué son las cookies?</h2>
+        <p data-i18n="cookiesPage.s1Text">Las cookies son pequeños archivos que se almacenan en tu dispositivo al visitar una web. Sirven para que el sitio funcione, recordar preferencias o medir su uso.</p>
 
-      <h2 data-i18n="cookiesPage.s2Title">¿Qué cookies utilizamos?</h2>
-      <p data-i18n="cookiesPage.s2Text"></p>
-      <table class="ck-table">
-        <thead>
-          <tr>
-            <th data-i18n="cookiesPage.th.name">Cookie</th>
-            <th data-i18n="cookiesPage.th.provider">Proveedor</th>
-            <th data-i18n="cookiesPage.th.purpose">Finalidad</th>
-            <th data-i18n="cookiesPage.th.duration">Duración</th>
-          </tr>
-        </thead>
-        <tbody id="cookie-rows"></tbody>
-      </table>
+        <h2 data-i18n="cookiesPage.s2Title">¿Qué cookies uso?</h2>
+        <p data-i18n="cookiesPage.s2Text">Las cookies de analítica solo se cargan si das tu consentimiento. Las necesarias (tema, idioma y tu decisión sobre las cookies) se guardan en tu navegador y no te rastrean.</p>
+        <table class="ck-table">
+          <thead>
+            <tr>
+              <th data-i18n="cookiesPage.th.name">Cookie</th>
+              <th data-i18n="cookiesPage.th.provider">Proveedor</th>
+              <th data-i18n="cookiesPage.th.purpose">Finalidad</th>
+              <th data-i18n="cookiesPage.th.duration">Duración</th>
+            </tr>
+          </thead>
+          {/* filas generadas desde i18n.js (render.js), las mismas que pinta app.js al cambiar de idioma */}
+          <tbody id="cookie-rows" set:html={cookieRowsHTML(I18N.es)}></tbody>
+        </table>
 
-      <h2 data-i18n="cookiesPage.s3Title">Base legal</h2>
-      <p data-i18n="cookiesPage.s3Text"></p>
-      <p data-i18n="cookiesPage.transfer"></p>
+        <h2 data-i18n="cookiesPage.s3Title">Base legal</h2>
+        <p data-i18n="cookiesPage.s3Text">Las cookies analíticas solo se activan con tu consentimiento explícito. Hasta que aceptas, Google Analytics no se carga, no envía ningún dato y no guarda ninguna cookie de análisis.</p>
+        <p data-i18n="cookiesPage.transfer">Al aceptar la analítica, Google LLC puede tratar datos fuera del Espacio Económico Europeo, amparándose en el marco de adecuación de datos UE–&#8288;EE.&nbsp;UU. vigente.</p>
 
-      <h2 data-i18n="cookiesPage.s4Title">Gestionar o retirar el consentimiento</h2>
-      <p data-i18n="cookiesPage.s4Text"></p>
+        <h2 data-i18n="cookiesPage.s4Title">Gestionar o retirar el consentimiento</h2>
+        <p data-i18n="cookiesPage.s4Text">Puedes cambiar tu decisión cuando quieras desde el enlace «Cookies» del pie de página, o borrando las cookies desde la configuración de tu navegador.</p>
 
-      <h2 data-i18n="cookiesPage.s5Title">Más información</h2>
-      <p>
-        <span data-i18n="cookiesPage.s5Text"></span>
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> ·
-        <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">policies.google.com/technologies/cookies</a>
-      </p>
+        <h2 data-i18n="cookiesPage.s5Title">Más información</h2>
+        <p>
+          <span data-i18n="cookiesPage.s5Text">Consulta cómo Google trata los datos en sus políticas de privacidad.</span>
+          {/* en el móvil, la dirección larga se parte por la barra (<wbr>) y no a mitad de palabra;
+              el espacio duro deja el «·» al final de la línea, nunca al principio */}
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>&nbsp;·
+          <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">policies.google.com/<wbr />technologies/<wbr />cookies</a>
+        </p>
 
-      <p style="margin-top:40px">
-        <a href="/" data-i18n="cookiesPage.back">Volver al inicio</a>
-      </p>
-    </div>
-  </section>
+        <p style="margin-top:40px">
+          <a href="/" data-i18n="cookiesPage.back">Volver al inicio</a>
+        </p>
+      </div>
+    </section>
+  </main>
   <Footer />
 </Layout>

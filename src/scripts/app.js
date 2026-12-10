@@ -1,27 +1,14 @@
 /* ============================================================
    Sergi Sagrera — Portfolio · app.js
    ============================================================ */
+import { I18N } from "./i18n.js";
+import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML } from "./render.js";
+
 (function () {
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
-
-  // resolve a project screenshot path to a bundled blob URL when running standalone
-  function resolveShot(path) {
-    if (!path) return path;
-    const map = {
-      "assets/shot-marta.png": "shotMarta",
-      "assets/shot-decowood.png": "shotDecowood",
-      "assets/shot-tavola.png": "shotTavola",
-      "assets/shot-acf.png": "shotAcf"
-    };
-    if (window.__resources) {
-      const id = map[path];
-      if (id && window.__resources[id]) return window.__resources[id];
-    }
-    return path;
-  }
 
   // mark JS active so reveal/hidden states only apply with JS (content visible otherwise)
   document.documentElement.classList.add("js");
@@ -64,137 +51,50 @@
   /* ---------- LANGUAGE / i18n ---------- */
   let lang = "es";
   try { lang = localStorage.getItem("ss-lang") || "es"; } catch (e) {}
-  if (!window.I18N[lang]) lang = "es";
+  if (!I18N[lang]) lang = "es";
 
   function renderDynamic(t) {
-    // marquee
     const mq = $("#marquee");
-    if (mq) {
-      const items = t.marquee.map(x => `<span class="marquee-item">${x}</span>`).join("");
-      mq.innerHTML = items + items; // duplicate for seamless loop
-    }
-    // stats
-    const stats = $("#stats");
-    if (stats) {
-      stats.innerHTML = t.about.stats.map(s =>
-        `<div class="stat"><span class="n" data-count="${s.n}">${s.n}</span><span class="l">${s.l}</span></div>`
-      ).join("");
-    }
-    // experience — agrupado por empresa (más visual: cada empresa es un
-    // bloque con su progresión de roles)
+    if (mq) mq.innerHTML = marqueeHTML(t);
     const tl = $("#timeline");
-    if (tl) {
-      const groups = [];
-      const idx = {};
-      t.experience.items.forEach(it => {
-        if (idx[it.company] == null) { idx[it.company] = groups.length; groups.push({ company: it.company, roles: [] }); }
-        groups[idx[it.company]].roles.push(it);
-      });
-      const initials = (name) => name
-        .replace(/[^A-Za-zÀ-ÿ0-9& ]/g, "")
-        .split(/[\s&]+/).filter(Boolean).slice(0, 2)
-        .map(w => w[0]).join("").toUpperCase();
-      const startOf = (p) => (p.split("—")[0] || p).trim();
-      const endOf = (p) => (p.split("—")[1] || p).trim();
-      const single = (g) => g.roles.length === 1;
-      tl.innerHTML = groups.map(g => {
-        const cur = g.roles.some(r => r.current);
-        const span = `${startOf(g.roles[g.roles.length - 1].period)} — ${endOf(g.roles[0].period)}`;
-        const badge = cur ? `<span class="xp-badge"><span class="live"></span>${t.experience.present}</span>` : "";
-        const roles = g.roles.map(r => `
-          <div class="xp-role">
-            <div class="xp-role-head">
-              <span class="xp-role-title">${r.role}</span>
-              <span class="xp-role-period">${r.period}</span>
-            </div>
-            <p class="xp-role-desc">${r.desc}</p>
-          </div>`).join("");
-        return `
-        <article class="xp-card reveal${cur ? " cur" : ""}${single(g) ? " solo" : ""}">
-          <div class="xp-top">
-            <span class="xp-mono-badge">${initials(g.company)}</span>
-            <div class="xp-id">
-              <h3 class="xp-company">${g.company}</h3>
-              <span class="xp-span">${span}</span>
-            </div>
-            ${badge}
-          </div>
-          <div class="xp-roles">${roles}</div>
-        </article>`;
-      }).join("");
-    }
-    // projects
+    if (tl) tl.innerHTML = timelineHTML(t);
     const pl = $("#projects-list");
-    if (pl) {
-      pl.innerHTML = t.projects.items.map((p) => {
-        const links = [];
-        if (p.url) links.push(`<a class="plink primary" href="${p.url}" target="_blank" rel="noopener" data-magnet>${t.projects.view}<span class="arr">↗</span></a>`);
-        if (p.code) links.push(`<a class="plink" href="${p.code}" target="_blank" rel="noopener" data-magnet>${t.projects.code}<span class="arr">↗</span></a>`);
-        // url bar label
-        const domain = p.url ? p.url.replace(/^https?:\/\//, "").replace(/\/$/, "") : (p.code ? "github.com" : "");
-        // media: long screenshot (scroll on hover) if `shot` provided, else placeholder
-        const shotSrc = resolveShot(p.shot);
-        const shot = p.shot
-          ? `<img class="scrollable" src="${shotSrc}" alt="${p.name}" loading="lazy" onload="this.closest('.proj-shot').style.setProperty('--shot-h', this.closest('.proj-shot').clientHeight + 'px')" />`
-          : `<div class="ph"><span>${p.img}</span></div>`;
-        return `
-        <article class="proj-item reveal">
-          <div class="proj-media">
-            <div class="browser-bar">
-              <div class="browser-dots"><span></span><span></span><span></span></div>
-              <div class="browser-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>${domain}</div>
-            </div>
-            <div class="proj-shot">${shot}</div>
-          </div>
-          <div class="proj-info">
-            <div class="kind"><span>${p.kind}</span><span class="yr">${p.year}</span></div>
-            <h3 class="proj-name">${p.name}</h3>
-            <p class="proj-desc">${p.desc}</p>
-            <div class="tags">${p.tags.map(x => `<span class="tag">${x}</span>`).join("")}</div>
-            <div class="proj-links">${links.join("")}</div>
-          </div>
-        </article>`;
-      }).join("");
-    }
-    // stack
+    if (pl) pl.innerHTML = projectsHTML(t);
     const sg = $("#stack-groups");
-    if (sg) {
-      sg.innerHTML = t.stack.groups.map(g => `
-        <div class="stack-row reveal">
-          <h3>${g.title}</h3>
-          <div class="chips">${g.items.map(x => `<span class="chip">${x}</span>`).join("")}</div>
-        </div>`).join("");
-    }
-    // cookie policy table (solo en /cookies)
+    if (sg) sg.innerHTML = stackHTML(t);
     const ckRows = $("#cookie-rows");
-    if (ckRows && t.cookiesPage) {
-      ckRows.innerHTML = t.cookiesPage.rows.map(r =>
-        `<tr><td>${r.name}</td><td>${r.provider}</td><td>${r.purpose}</td><td>${r.duration}</td></tr>`
-      ).join("");
-    }
+    if (ckRows && t.cookiesPage) ckRows.innerHTML = cookieRowsHTML(t);
   }
+  // idioma en el que viene pintado el HTML (Astro lo genera en castellano con render.js)
+  let painted = html.getAttribute("lang") || "es";
 
   function applyLang(l) {
     lang = l;
-    const t = window.I18N[l];
+    const t = I18N[l];
     html.setAttribute("lang", l);
     try { localStorage.setItem("ss-lang", l); } catch (e) {}
     // static text nodes
     $$("[data-i18n]").forEach(el => {
       const val = get(t, el.getAttribute("data-i18n"));
-      if (val == null) return;
-      // preserve trailing cursor-bar in hero line3
-      const bar = el.querySelector(".cursor-bar");
-      el.textContent = val;
-      if (bar) el.appendChild(bar);
+      if (val != null) el.textContent = val;
     });
-    renderDynamic(t);
-    // re-bind things that depend on regenerated DOM
-    bindMagnets();
+    // nombres de los botones sin texto (lectores de pantalla)
+    $$("[data-i18n-aria]").forEach(el => {
+      const val = get(t, el.getAttribute("data-i18n-aria"));
+      if (val != null) el.setAttribute("aria-label", val);
+    });
+    // título de la pestaña en el idioma elegido: /cookies/, la página 404 y la portada
+    if ($("#cookie-rows") && t.cookiesPage) document.title = `${t.cookiesPage.title} — Sergi Sagrera`;
+    else if ($("#not-found") && t.notFound) document.title = `${t.notFound.title} — Sergi Sagrera`;
+    else if ($("#hero") && t.title) document.title = t.title;
+    if (l !== painted) { renderDynamic(t); painted = l; }
     observeReveals();
-    initTimelineProgress();
     // mark active lang button
-    $$("#lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+    $$("#lang button").forEach(b => {
+      const on = b.dataset.lang === l;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     // make already-visible sections reveal immediately (avoid blank after re-render)
     requestAnimationFrame(() => revealVisible());
   }
@@ -211,110 +111,21 @@
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add("in");
-          if (e.target.querySelector("[data-count]") || e.target.hasAttribute("data-count")) countUp(e.target);
           revealObserver.unobserve(e.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    // umbral 0: aparece en cuanto su borde de arriba entra en el 92 % de la ventana, como en
+    // revealVisible(). Con 0.12 la tabla de experiencia (un solo bloque de ~1.900 px en el móvil)
+    // no llegaba a verse en pantallas muy bajas (zoom al 400 %) y se quedaba invisible
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
     $$(".reveal:not(.in)").forEach(el => revealObserver.observe(el));
   }
   function revealVisible() {
     const vh = window.innerHeight;
     $$(".reveal:not(.in)").forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < vh * 0.92) { el.classList.add("in"); countUp(el); }
+      if (el.getBoundingClientRect().top < vh * 0.92) el.classList.add("in");
     });
   }
-
-  /* ---------- COUNT UP ---------- */
-  function countUp(scope) {
-    $$("[data-count]", scope).forEach(el => {
-      if (el.dataset.done) return;
-      const raw = el.dataset.count;
-      const m = raw.match(/(\d+)/);
-      if (!m) return;
-      el.dataset.done = "1";
-      const target = parseInt(m[1], 10);
-      const suffix = raw.replace(m[1], "");
-      let cur = 0;
-      const step = Math.max(1, Math.round(target / 28));
-      const tick = () => {
-        cur += step;
-        if (cur >= target) { el.textContent = raw; return; }
-        el.textContent = cur + (suffix.includes("+") ? "" : suffix);
-        requestAnimationFrame(tick);
-      };
-      tick();
-    });
-  }
-
-  /* ---------- TIMELINE PROGRESS ---------- */
-  function initTimelineProgress() {
-    const tl = $("#timeline");
-    const prog = $("#tlProgress");
-    if (!tl || !prog) return;
-    const update = () => {
-      const r = tl.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const total = r.height;
-      const passed = Math.min(Math.max(vh * 0.5 - r.top, 0), total);
-      prog.style.height = passed + "px";
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-  }
-
-  /* ---------- MAGNETIC BUTTONS ---------- */
-  let magnetEls = [];
-  function bindMagnets() {
-    magnetEls = $$("[data-magnet]");
-  }
-  function magnetMove(e) {
-    if (window.matchMedia("(pointer:coarse)").matches) return;
-    magnetEls.forEach(el => {
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const dx = e.clientX - cx, dy = e.clientY - cy;
-      const dist = Math.hypot(dx, dy);
-      const radius = 90;
-      if (dist < radius) {
-        el.style.transform = `translate(${dx * 0.28}px, ${dy * 0.28}px)`;
-      } else if (el.style.transform) {
-        el.style.transform = "";
-      }
-    });
-  }
-
-  /* ---------- CUSTOM CURSOR ---------- */
-  const cursor = $("#cursor");
-  function cursorMove(e) {
-    if (!cursor) return;
-    cursor.style.left = e.clientX + "px";
-    cursor.style.top = e.clientY + "px";
-  }
-  document.addEventListener("mouseover", e => {
-    if (cursor && e.target.closest("a, button, [data-magnet], .chip, h1.hero")) cursor.classList.add("big");
-  });
-  document.addEventListener("mouseout", e => {
-    if (cursor && e.target.closest("a, button, [data-magnet], .chip, h1.hero")) cursor.classList.remove("big");
-  });
-
-  /* ---------- HERO GLOW FOLLOW ---------- */
-  const glow = $("#heroGlow");
-  const hero = $("#hero");
-  if (hero && glow) {
-    hero.addEventListener("pointermove", e => {
-      const r = hero.getBoundingClientRect();
-      glow.style.left = (e.clientX - r.left) + "px";
-      glow.style.top = (e.clientY - r.top) + "px";
-      glow.style.opacity = "1";
-    });
-    hero.addEventListener("pointerleave", () => { glow.style.opacity = ".5"; });
-    // initial position
-    glow.style.left = "50%"; glow.style.top = "45%"; glow.style.opacity = ".5";
-  }
-
-  document.addEventListener("mousemove", e => { cursorMove(e); magnetMove(e); }, { passive: true });
 
   /* ---------- NAV SCROLL STATE + PROGRESS ---------- */
   const nav = $("#nav");
@@ -331,13 +142,42 @@
   const burger = $("#burger");
   const navlinks = $("#navlinks");
   if (burger && navlinks) {
-    burger.addEventListener("click", () => navlinks.classList.toggle("open"));
-    $$("#navlinks a").forEach(a => a.addEventListener("click", () => navlinks.classList.remove("open")));
+    const setOpen = (open) => {
+      navlinks.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    // los enlaces van antes del botón en el HTML: al abrir, el foco pasa al primero
+    // (si no, con el teclado el siguiente Tab saltaba a la portada)
+    burger.addEventListener("click", () => {
+      const open = !navlinks.classList.contains("open");
+      setOpen(open);
+      if (open) navlinks.querySelector("a").focus({ preventScroll: true });
+    });
+    $$("#navlinks a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    // Escape cierra el menú y devuelve el foco al botón
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navlinks.classList.contains("open")) { setOpen(false); burger.focus(); }
+    });
   }
 
-  /* ---------- TO TOP ---------- */
-  const toTop = $("#toTop");
-  if (toTop) toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  /* ---------- CUSTOM CURSOR ---------- */
+  // punto rojo que sigue al ratón y se convierte en anillo sobre lo que se puede pulsar.
+  // El CSS solo lo muestra con ratón (pointer: fine); en pantallas táctiles no aparece
+  const cursor = $("#cursor");
+  const PRESSABLE = "a[href], button, label, input, select, textarea, summary, [role='button'], h1.hero[data-egg]";
+  if (cursor) {
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+      cursor.classList.remove("out");
+      // a partir del primer movimiento se oculta el cursor del sistema (ver CSS)
+      if (!html.classList.contains("has-cursor")) html.classList.add("has-cursor");
+    }, { passive: true });
+    document.addEventListener("mouseover", (e) => {
+      cursor.classList.toggle("big", !!(e.target.closest && e.target.closest(PRESSABLE)));
+    });
+    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) cursor.classList.add("out"); });
+  }
 
   /* ---------- YEAR ---------- */
   const yearEl = $("#year");
@@ -356,6 +196,9 @@
   ];
   const TYPE = 75, ERASE = 38, HOLD = 1100;
   let heroBusy = false;
+  // guiño en marcha, pausa incluida: los clics se ignoran hasta que vuelve el nombre
+  // (si no, un clic durante la pausa arrancaba otra secuencia y las dos pintaban a la vez)
+  let eggOn = false;
 
   function heroEls() {
     return {
@@ -367,16 +210,20 @@
 
   function typeHero() {
     const { l1, em, bar } = heroEls();
-    if (!l1 || !em || !bar) return;
+    if (!l1 || !em || !bar) {
+      // sin portada (/cookies/, la 404) no hay nombre que escribir: fuera la clase del head
+      document.documentElement.classList.remove("typing");
+      return;
+    }
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // desactiva el slide-in para que el tipeo se lea limpio
-    l1.style.animation = "none";
-    const line2 = em.closest(".line");
-    if (line2) line2.style.animation = "none";
-    if (reduce) { paint(l1, em, bar, NAME[0], NAME[1], 2); return; }
+    if (reduce) {
+      document.documentElement.classList.remove("typing");
+      paint(l1, em, bar, NAME[0], NAME[1], Infinity, Infinity, 2);
+      return;
+    }
     typeSeq(NAME[0], NAME[1], 300);
     // easter egg: al pulsar el nombre se reescribe con un guiño y vuelve
-    const h1 = $(".hero.hero, h1.hero") || l1.closest("h1");
+    const h1 = l1.closest("h1");
     if (h1 && !h1.dataset.egg) {
       h1.dataset.egg = "1";
       h1.style.cursor = "pointer";
@@ -384,11 +231,23 @@
     }
   }
 
-  // pinta ambas líneas y coloca el caret en la línea indicada (1 ó 2)
-  function paint(l1, em, bar, a, b, caretLine) {
-    l1.textContent = a;
-    em.textContent = b;
-    (caretLine === 1 ? l1 : em).appendChild(bar);
+  // pinta las dos líneas con n1 y n2 caracteres visibles y el caret en la línea indicada (1 ó 2).
+  // Los que faltan no se borran: quedan en el DOM, transparentes (.type-rest), así el h1 siempre
+  // contiene el texto completo (buscadores que pintan la página a media animación, lectores de pantalla)
+  function fill(el, s, n, bar) {
+    const chars = Array.from(s);
+    el.textContent = chars.slice(0, n).join("");
+    if (bar) el.appendChild(bar);
+    if (n < chars.length) {
+      const rest = document.createElement("span");
+      rest.className = "type-rest";
+      rest.textContent = chars.slice(n).join("");
+      el.appendChild(rest);
+    }
+  }
+  function paint(l1, em, bar, a, b, n1, n2, caretLine) {
+    fill(l1, a, n1, caretLine === 1 ? bar : null);
+    fill(em, b, n2, caretLine === 2 ? bar : null);
   }
 
   function caretSteady(bar, on) {
@@ -396,18 +255,43 @@
     bar.style.opacity = on ? "1" : "";
   }
 
+  // si la frase no cabe en su columna, se reduce lo justo (--fit) en vez de saltar
+  // de línea o pasar por encima de la foto; el nombre cabe y se queda a 1
+  let heroText = NAME;
+  function fitHero() {
+    const h1 = $("h1.hero");
+    if (!h1 || !h1.clientWidth) return;
+    const probe = document.createElement("span");
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+    h1.appendChild(probe);
+    const width = (s) => { probe.textContent = s; return probe.getBoundingClientRect().width; };
+    const caret = 0.12 * parseFloat(getComputedStyle(h1).fontSize);
+    const need = Math.max(width(heroText[0]), width(heroText[1])) + caret;
+    probe.remove();
+    const room = h1.clientWidth;
+    h1.style.setProperty("--fit", need > room ? (room / need).toFixed(3) : "1");
+  }
+  // la primera medida puede hacerse antes de que cargue Space Grotesk
+  if (document.fonts) document.fonts.ready.then(fitHero);
+
   // escribe (a,b) desde vacío; al acabar llama a cb
   function typeSeq(a, b, startDelay, cb) {
     const { l1, em, bar } = heroEls();
     if (!l1 || !em || !bar) return;
     heroBusy = true;
     caretSteady(bar, true);
-    paint(l1, em, bar, "", "", 1);
+    paint(l1, em, bar, a, b, 0, 0, 1);
+    // ya con todas las letras transparentes: el script del head lo ocultaba hasta ahora (clase typing)
+    document.documentElement.classList.remove("typing");
+    heroText = [a, b];
+    fitHero();
+    // por caracteres completos y no por unidades UTF-16: así 👋 y 🌍 no salen partidos («�»)
+    const A = Array.from(a), B = Array.from(b);
     let i = 0, j = -1;
     const step = () => {
-      if (i < a.length) { i++; paint(l1, em, bar, a.slice(0, i), "", 1); setTimeout(step, TYPE); }
-      else if (j < 0) { j = 0; paint(l1, em, bar, a, "", 2); setTimeout(step, 130); }
-      else if (j < b.length) { j++; paint(l1, em, bar, a, b.slice(0, j), 2); setTimeout(step, TYPE); }
+      if (i < A.length) { i++; paint(l1, em, bar, a, b, i, 0, 1); setTimeout(step, TYPE); }
+      else if (j < 0) { j = 0; paint(l1, em, bar, a, b, Infinity, 0, 2); setTimeout(step, 130); }
+      else if (j < B.length) { j++; paint(l1, em, bar, a, b, Infinity, j, 2); setTimeout(step, TYPE); }
       else { heroBusy = false; caretSteady(bar, false); if (cb) cb(); }
     };
     setTimeout(step, startDelay || 0);
@@ -419,24 +303,26 @@
     if (!l1 || !em || !bar) return;
     heroBusy = true;
     caretSteady(bar, true);
-    let bi = b.length, ai = a.length;
+    const A = Array.from(a), B = Array.from(b);
+    let bi = B.length, ai = A.length;
     const step = () => {
-      if (bi > 0) { bi--; paint(l1, em, bar, a, b.slice(0, bi), bi > 0 ? 2 : 1); setTimeout(step, ERASE); }
-      else if (ai > 0) { ai--; paint(l1, em, bar, a.slice(0, ai), "", 1); setTimeout(step, ERASE); }
+      if (bi > 0) { bi--; paint(l1, em, bar, a, b, Infinity, bi, bi > 0 ? 2 : 1); setTimeout(step, ERASE); }
+      else if (ai > 0) { ai--; paint(l1, em, bar, a, b, ai, 0, 1); setTimeout(step, ERASE); }
       else if (cb) cb();
     };
     step();
   }
 
   function playEgg() {
-    if (heroBusy) return;
+    if (heroBusy || eggOn) return;
+    eggOn = true;
     const egg = EGGS[Math.floor(Math.random() * EGGS.length)];
     // borra el nombre → escribe el guiño → espera → borra → reescribe el nombre
     eraseSeq(NAME[0], NAME[1], () => {
       typeSeq(egg[0], egg[1], 120, () => {
         setTimeout(() => {
           eraseSeq(egg[0], egg[1], () => {
-            typeSeq(NAME[0], NAME[1], 120);
+            typeSeq(NAME[0], NAME[1], 120, () => { eggOn = false; });
           });
         }, HOLD);
       });
@@ -457,8 +343,32 @@
     const saveBtn = $("#ck-save");
     const configBtn = $("#ck-config");
 
-    const show = () => { banner.hidden = false; };
-    const hide = () => { banner.hidden = true; };
+    // botón del pie que lo ha reabierto: al cerrar, el foco vuelve a él
+    let opener = null;
+    // mientras el banner está abierto se deja sitio debajo (scroll-padding y relleno del body)
+    // para que no tape lo que recibe el foco con el teclado, tampoco al final de la página
+    const room = () => {
+      const h = banner.hidden ? "" : banner.offsetHeight + 24 + "px";
+      html.style.scrollPaddingBottom = h;
+      document.body.style.paddingBottom = h;
+    };
+    // al abrir «Configurar» o cambiar de idioma el banner cambia de alto
+    if (window.ResizeObserver) new ResizeObserver(room).observe(banner);
+    const show = () => { banner.hidden = false; room(); };
+    const hide = () => {
+      banner.hidden = true;
+      room();
+      if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+    };
+    // al retirar la analítica se borran las cookies que GA ya hubiera puesto (_ga y _ga_XXXX).
+    // GA las pone en el dominio principal (.sergisagrera.com), así que se borran en cada nivel
+    const clearGa = () => {
+      const parts = location.hostname.split(".");
+      const domains = [""];
+      for (let i = 0; i < parts.length - 1; i++) domains.push(";domain=." + parts.slice(i).join("."));
+      document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => /^_ga(_|$)/.test(n))
+        .forEach(n => domains.forEach(d => { document.cookie = n + "=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/" + d; }));
+    };
     const openPrefs = () => {
       const s = readConsent();
       if (toggle) toggle.checked = !!(s && s.analytics);
@@ -471,6 +381,9 @@
       try {
         localStorage.setItem("ss-consent", JSON.stringify({ analytics: !!analytics, ts: Date.now() }));
       } catch (e) {}
+      // si se retira con gtag.js ya cargado, seguiría mandando eventos sin cookies: con esta
+      // marca de Google deja de enviar nada en esta visita (al volver a aceptar se reactiva)
+      if (window.__gaId) window["ga-disable-" + window.__gaId] = !analytics;
       if (window.gtag) {
         window.gtag("consent", "update", {
           analytics_storage: analytics ? "granted" : "denied",
@@ -479,6 +392,9 @@
           ad_personalization: "denied"
         });
       }
+      // con la analítica aceptada se carga gtag.js (hasta entonces no está en la página)
+      if (analytics && window.__gaLoad) window.__gaLoad();
+      if (!analytics) clearGa();
       hide();
     }
 
@@ -486,14 +402,20 @@
     const reject = $("#ck-reject");
     if (accept) accept.addEventListener("click", () => apply(true));
     if (reject) reject.addEventListener("click", () => apply(false));
-    if (configBtn) configBtn.addEventListener("click", openPrefs);
+    // «Configurar» se oculta al abrir las preferencias: el foco pasa al interruptor para no perderse
+    if (configBtn) configBtn.addEventListener("click", () => {
+      openPrefs();
+      if (toggle) toggle.focus({ preventScroll: true });
+    });
     if (saveBtn) saveBtn.addEventListener("click", () => apply(toggle && toggle.checked));
 
-    // reabrir desde el pie de página
+    // reabrir desde el pie de página; el foco pasa al banner (va primero en el HTML)
     $$("[data-cookie-open]").forEach(el => el.addEventListener("click", (e) => {
       e.preventDefault();
       openPrefs();
       show();
+      opener = el;
+      if (toggle) toggle.focus({ preventScroll: true });
     }));
 
     // primera visita (sin decisión guardada) → mostrar banner
@@ -503,7 +425,6 @@
   /* ---------- INIT ---------- */
   applyLang(lang);
   onScroll();
-  requestAnimationFrame(() => document.body.classList.add("loaded"));
   setTimeout(revealVisible, 200);
   typeHero();
   initConsent();
