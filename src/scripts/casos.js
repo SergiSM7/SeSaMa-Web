@@ -39,10 +39,10 @@ export const CASOS = {
       description: "Diseño y desarrollo de la web portfolio de Marta Rodríguez Rojas, escenógrafa: un tema de WordPress a medida en cuatro idiomas.",
       ogAlt: "La web de Marta Rodríguez Rojas en el ordenador y en el móvil",
       url: "https://martarodriguezrojas.com/es/",
-      kind: "Portfolio · Artista escénica",
+      kind: "Portfolio · Escenógrafa",
       role: "Diseño y desarrollo",
       langs: "Castellano, catalán, inglés e italiano",
-      lead: "Web portfolio de Marta Rodríguez Rojas, escenógrafa. La diseñé y la programé como un tema de WordPress a medida, en cuatro idiomas, para que ella pueda actualizarla desde el escritorio de\u00a0WordPress.",
+      lead: "Web portfolio de Marta Rodríguez Rojas, escenógrafa. La hice como un tema de WordPress a medida, en cuatro idiomas, para que ella pueda actualizarla desde el escritorio de\u00a0WordPress.",
       sections: {
         web: { h: "La web", p: [
           "Reúne sus proyectos de teatro, instalaciones, musicales, ópera, danza, cine y eventos, con fotos, texto y ficha técnica.",
@@ -76,10 +76,10 @@ export const CASOS = {
       description: "Disseny i desenvolupament del web portfolio de la Marta Rodríguez Rojas, escenògrafa: un tema de WordPress a mida en quatre idiomes.",
       ogAlt: "El web de la Marta Rodríguez Rojas a l'ordinador i al mòbil",
       url: "https://martarodriguezrojas.com/ca/",
-      kind: "Portfolio · Artista escènica",
+      kind: "Portfolio · Escenògrafa",
       role: "Disseny i desenvolupament",
       langs: "Castellà, català, anglès i italià",
-      lead: "Web portfolio de la Marta Rodríguez Rojas, escenògrafa. El vaig dissenyar i programar com un tema de WordPress a mida, en quatre idiomes, perquè ella el pugui actualitzar des del tauler de WordPress.",
+      lead: "Web portfolio de la Marta Rodríguez Rojas, escenògrafa. El vaig fer com un tema de WordPress a mida, en quatre idiomes, perquè ella el pugui actualitzar des del tauler de\u00a0WordPress.",
       sections: {
         web: { h: "El web", p: [
           "Recull els seus projectes de teatre, instal·lacions, musicals, òpera, dansa, cinema i esdeveniments, amb fotos, text i fitxa tècnica.",
@@ -113,10 +113,10 @@ export const CASOS = {
       description: "Design and development of the portfolio website of Marta Rodríguez Rojas, a set designer: a custom WordPress theme in four languages.",
       ogAlt: "Marta Rodríguez Rojas's website on a computer and on a phone",
       url: "https://martarodriguezrojas.com/en/",
-      kind: "Portfolio · Stage artist",
+      kind: "Portfolio · Set designer",
       role: "Design and development",
       langs: "Spanish, Catalan, English and Italian",
-      lead: "Portfolio website for Marta Rodríguez Rojas, a set designer. I\u00a0designed and built it as a custom WordPress theme, in four languages, so that she can update it herself from the WordPress dashboard.",
+      lead: "Portfolio website for Marta Rodríguez Rojas, a set designer. I\u00a0built it as a custom WordPress theme, in four languages, so that she can update it herself from the WordPress dashboard.",
       sections: {
         web: { h: "The site", p: [
           "It brings together her work across theater, installations, musicals, opera, dance, film and events, with photos, text and credits for each project.",
