@@ -1229,7 +1229,7 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       }
       /* con la letra grande para el ancho (por debajo de 20em: 320 px con la letra a 16, 480 con 24), los
          datos van en una sola columna: en dos, una palabra larga («desenvolupament») se salía de la suya
-         y llegaba casi a la de al lado */
+         y, en los anchos más estrechos, pisaba la de al lado */
       @media (max-width: 19.99em) {
         .case-facts { grid-template-columns: minmax(0, 1fr); }
         .case-facts div:nth-child(2) { border-top: 1px solid var(--line); padding-top: 12px; }
@@ -1272,8 +1272,8 @@ const ld = pageLd || Astro.url.pathname === "/" && {
       }
       .stack-items {
         grid-column: 5 / 13;
-        /* el mínimo, con tope en vw como los títulos: con la letra grande caben y siguen siendo mayores
-           que la nota de la sección */
+        /* el mínimo, con tope en vw como los títulos: con la letra grande caben y, con la letra hasta 24,
+           desde 280 px de ancho siguen siendo mayores que la nota de la sección */
         font-size: clamp(min(1.4rem, 8.8vw), 2.8vw, 2.5rem);
         font-weight: 500;
         letter-spacing: -0.03em;

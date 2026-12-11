@@ -21,12 +21,15 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
   const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8L6 18M18 6l1.8-1.8"/></svg>';
   const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg>';
   let userPickedTheme = false;
+  // si en esta página no se ha podido guardar algo (el idioma, el tema o las cookies), lo que muestra
+  // es más nuevo que lo guardado: al volver con Atrás o Adelante no se recarga (ver ATRÁS / ADELANTE)
+  let unsaved = false;
   function setTheme(t, fromUser) {
     html.setAttribute("data-theme", t);
     if (themeBtn) themeBtn.innerHTML = t === "dark" ? SUN : MOON;
     if (fromUser) {
       userPickedTheme = true;
-      try { localStorage.setItem("ss-theme", t); } catch (e) {}
+      try { localStorage.setItem("ss-theme", t); } catch (e) { unsaved = true; }
     }
   }
   // 1) saved preference  2) system preference (prefers-color-scheme)  3) dark
@@ -82,7 +85,7 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     lang = l;
     const t = I18N[l];
     html.setAttribute("lang", l);
-    try { localStorage.setItem("ss-lang", l); } catch (e) {}
+    try { localStorage.setItem("ss-lang", l); } catch (e) { unsaved = true; }
     // static text nodes
     $$("[data-i18n]").forEach(el => {
       const val = get(t, el.getAttribute("data-i18n"));
@@ -396,7 +399,7 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
       decided = !!analytics;
       try {
         localStorage.setItem("ss-consent", JSON.stringify({ analytics: !!analytics, ts: Date.now() }));
-      } catch (e) {}
+      } catch (e) { unsaved = true; }
       // si se retira con gtag.js ya cargado, seguiría mandando eventos sin cookies: con esta
       // marca de Google deja de enviar nada en esta visita (al volver a aceptar se reactiva)
       if (window.__gaId) window["ga-disable-" + window.__gaId] = !analytics;
@@ -466,12 +469,13 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
   const outdated = () => {
     try {
       // solo cuenta lo que hay guardado: sin tema guardado, la página ya sigue el del sistema por su
-      // cuenta, y si el navegador no deja guardar, no hay nada nuevo que aplicar
+      // cuenta
       const l = localStorage.getItem("ss-lang");
       const t = localStorage.getItem("ss-theme");
       const c = localStorage.getItem("ss-consent");
       // de las cookies solo cuenta si se aceptó la analítica: la fecha cambia cada vez que se guarda,
-      // aunque se guarde lo mismo. Si ha caducado, readConsent() no la da y vuelve a salir el banner
+      // aunque se guarde lo mismo. Si la decisión ha caducado, readConsent() devuelve null y, al
+      // recargar, vuelve a salir el banner
       const d = readConsent();
       return !!(l && (I18N[l] ? l : "es") !== lang)
         || !!(t && t !== html.getAttribute("data-theme"))
@@ -482,8 +486,9 @@ import { marqueeHTML, timelineHTML, projectsHTML, stackHTML, cookieRowsHTML, cas
     if (!e.persisted) return;
     // un tema guardado en otra página manda sobre el del sistema, como al cargar
     try { if (localStorage.getItem("ss-theme")) userPickedTheme = true; } catch (err) {}
-    // sin conexión, no: la recarga daría la página de error del navegador
-    if (navigator.onLine === false || !outdated()) return;
+    // sin conexión, no: la recarga daría la página de error del navegador. Y si en esta página no se
+    // pudo guardar algo, tampoco: lo guardado es más viejo que lo que se ve y se perdería lo cambiado
+    if (navigator.onLine === false || unsaved || !outdated()) return;
     // sin la almohadilla (#about…): con ella, si el scroll guardado no cabe en la página recargada
     // (ya sin el hueco del banner, o en inglés, que es más corta), el navegador salta a esa sección
     if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
