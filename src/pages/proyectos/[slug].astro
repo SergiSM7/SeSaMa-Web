@@ -42,7 +42,8 @@ const ld = {
       name: c.name,
       url: c.home,
       inLanguage: c.inLanguage,
-      dateCreated: c.year,
+      // el año en que se hizo: con un intervalo («2023 - 2026»), el primero
+      dateCreated: c.year.split("-")[0].trim(),
       creator: { "@id": `${home}#person` },
     },
     {
