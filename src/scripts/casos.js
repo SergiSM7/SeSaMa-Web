@@ -172,13 +172,13 @@ export const CASOS = {
 
     es: {
       title: "Tienda online de Tavola — Sergi Sagrera",
-      description: "Desarrollo y SEO de la tienda online de Tavola, una floristería de Barcelona, hecha desde cero en PrestaShop.",
+      description: "Desarrollo y SEO de la tienda online de Tavola, una floristería de Barcelona, hecha desde cero en PrestaShop y con desarrollos a medida.",
       ogAlt: "La tienda online de Tavola en el ordenador y en el móvil",
       url: "https://tavola.es/",
       kind: "E-commerce · Floristería & Decoración",
       role: "Desarrollo y SEO",
       langs: "Castellano",
-      lead: "Tienda online de Tavola, una floristería de Barcelona que también vende menaje y decoración. La hice desde cero en PrestaShop y me encargué del catálogo, del diseño y del\u00a0SEO.",
+      lead: "Tienda online de Tavola, una floristería de Barcelona que también vende menaje y decoración. La hice desde cero en PrestaShop, con desarrollos a medida, y me encargué del catálogo, del diseño y del\u00a0SEO.",
       sections: {
         tienda: { h: "La tienda", p: [
           "Vende ramos, flores en jarrón, centros de mesa y flor artificial, además de vajillas, cristalería, cubertería y textil de mesa. También tiene suscripciones semanales de flores y talleres.",
@@ -186,6 +186,8 @@ export const CASOS = {
         ] },
         tema: { h: "Cómo está hecha", p: [
           "La primera versión es de 2023. En 2025 le hice un rediseño.",
+          "Algunas partes las hice a medida, como las suscripciones de flores y la entrega.",
+          "Al pagar, el cliente elige el día de entrega y una franja horaria. Las franjas cambian según el envío sea a Barcelona, al resto de Cataluña o al resto de España. Desde el panel, la floristería marca cuándo abre y cuándo cierra, y los festivos.",
           "Los ramos se venden en varios tamaños, de XS a XL. Cada tamaño es una combinación del mismo producto, con su precio, y la ficha da la medida del jarrón de cada uno."
         ] },
         detalles: { h: "Detalles", list: [
@@ -204,13 +206,13 @@ export const CASOS = {
 
     ca: {
       title: "Botiga online de Tavola — Sergi Sagrera",
-      description: "Desenvolupament i SEO de la botiga online de Tavola, una floristeria de Barcelona, feta des de zero amb PrestaShop.",
+      description: "Desenvolupament i SEO de la botiga online de Tavola, una floristeria de Barcelona, feta des de zero amb PrestaShop i amb desenvolupaments a mida.",
       ogAlt: "La botiga online de Tavola a l'ordinador i al mòbil",
       url: "https://tavola.es/",
       kind: "E-commerce · Floristeria & Decoració",
       role: "Desenvolupament i SEO",
       langs: "Castellà",
-      lead: "Botiga online de Tavola, una floristeria de Barcelona que també ven parament de taula i decoració. La vaig fer des de zero amb PrestaShop i em vaig encarregar del catàleg, del disseny i del\u00a0SEO.",
+      lead: "Botiga online de Tavola, una floristeria de Barcelona que també ven parament de taula i decoració. La vaig fer des de zero amb PrestaShop, amb desenvolupaments a mida, i em vaig encarregar del catàleg, del disseny i del\u00a0SEO.",
       sections: {
         tienda: { h: "La botiga", p: [
           "Ven rams, flors en gerro, centres de taula i flor artificial, a més de vaixelles, cristalleria, coberteria i tèxtil de taula. També té subscripcions setmanals de flors i tallers.",
@@ -218,6 +220,8 @@ export const CASOS = {
         ] },
         tema: { h: "Com està feta", p: [
           "La primera versió és del 2023. El 2025 li vaig fer un redisseny.",
+          "Algunes parts les vaig fer a mida, com les subscripcions de flors i el lliurament.",
+          "En pagar, el client tria el dia de lliurament i una franja horària. Les franges canvien segons si l'enviament és a Barcelona, a la resta de Catalunya o a la resta d'Espanya. Des del tauler, la floristeria marca quan obre i quan tanca, i els festius.",
           "Els rams es venen en diverses mides, de la XS a la XL. Cada mida és una combinació del mateix producte, amb el seu preu, i la fitxa indica les mesures del gerro de cadascuna."
         ] },
         detalles: { h: "Detalls", list: [
@@ -236,13 +240,13 @@ export const CASOS = {
 
     en: {
       title: "Tavola online store — Sergi Sagrera",
-      description: "Development and SEO for the online store of Tavola, a Barcelona florist, built from scratch on PrestaShop.",
+      description: "Development and SEO for the online store of Tavola, a Barcelona florist, built from scratch on PrestaShop with custom features.",
       ogAlt: "Tavola's online store on a computer and on a phone",
       url: "https://tavola.es/",
       kind: "E-commerce · Florist & Decor",
       role: "Development and SEO",
       langs: "Spanish",
-      lead: "Online store for Tavola, a Barcelona florist that also sells tableware and home decor. I\u00a0built it from scratch on PrestaShop and took care of the catalog, the design and the\u00a0SEO.",
+      lead: "Online store for Tavola, a Barcelona florist that also sells tableware and home decor. I\u00a0built it from scratch on PrestaShop, with custom features, and took care of the catalog, the design and the\u00a0SEO.",
       sections: {
         tienda: { h: "The store", p: [
           "It sells bouquets, flowers in vases, centerpieces and artificial flowers, as well as dinnerware, glassware, cutlery and table linen. It also offers weekly flower subscriptions and workshops.",
@@ -250,6 +254,8 @@ export const CASOS = {
         ] },
         tema: { h: "How it's built", p: [
           "The first version dates from 2023. In 2025 I\u00a0redesigned it.",
+          "I\u00a0custom-built some parts, such as the flower subscriptions and delivery.",
+          "At checkout, customers choose a delivery day and a time slot. The slots change depending on whether the order goes to Barcelona, the rest of Catalonia or the rest of Spain. From the back office, the florist sets the opening and closing hours and the holidays.",
           "Bouquets come in several sizes, from XS to XL. Each size is a combination of the same product, with its own price, and the product page gives the vase size for each one."
         ] },
         detalles: { h: "Details", list: [
