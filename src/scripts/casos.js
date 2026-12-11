@@ -147,5 +147,123 @@ export const CASOS = {
         alt: ["A full-screen photo from [AGON]IA, with the logo and the menu button at the top and the title at the bottom", "The title “Proyectos”, a row of filters and the projects in a single column below", "The [AGON]IA title, the photo of the set and the start of the text below"]
       }
     }
+  },
+
+  tavola: {
+    name: "Tavola",
+    // fuera de Google (noindex y fuera del sitemap), como la de Marta: es la tienda de un cliente y
+    // hoy tavola.es es otra web, en otra plataforma
+    noindex: true,
+    home: "https://tavola.es/",
+    year: "2023 - 2026",
+    inLanguage: ["es"],
+    tech: ["PrestaShop", "PHP", "CSS", "JavaScript"],
+    og: "/assets/og-tavola.jpg",
+    // capturas de la tienda en PrestaShop: la de escritorio es la de la portada; la del móvil, de la
+    // copia del Internet Archive de mayo de 2025 (tavola.es ya no es esa tienda). Las de una categoría
+    // y una ficha, cuando haya una copia de la tienda: en el archivo no están sus fotos de producto
+    shots: {
+      inicio: { file: "/assets/shot-tavola.webp", w: 1706, address: "tavola.es" }
+    },
+    phones: [
+      { file: "/assets/shot-tavola-movil-inicio.webp", w: 600, address: "tavola.es" }
+    ],
+    layout: ["shot:inicio", "tienda", "tema", "phones", "detalles"],
+
+    es: {
+      title: "Tienda online de Tavola — Sergi Sagrera",
+      description: "Desarrollo y SEO de la tienda online de Tavola, una floristería de Barcelona, hecha desde cero en PrestaShop.",
+      ogAlt: "La tienda online de Tavola en el ordenador y en el móvil",
+      url: "https://tavola.es/",
+      kind: "E-commerce · Floristería & Decoración",
+      role: "Desarrollo y SEO",
+      langs: "Castellano",
+      lead: "Tienda online de Tavola, una floristería de Barcelona que también vende menaje y decoración. La hice desde cero en PrestaShop y me encargué del catálogo, del diseño y del\u00a0SEO.",
+      sections: {
+        tienda: { h: "La tienda", p: [
+          "Vende ramos, flores en jarrón, centros de mesa y flor artificial, además de vajillas, cristalería, cubertería y textil de mesa. También tiene suscripciones semanales de flores y talleres.",
+          "El catálogo se recorre por tipo de producto (Flores, Menaje y Decoración), por ocasión (nacimientos, aniversarios, San\u00a0Valentín, Sant\u00a0Jordi o Navidad) y por precio. Las vajillas, además, se agrupan por colección."
+        ] },
+        tema: { h: "Cómo está hecha", p: [
+          "La primera versión es de 2023. En 2025 le hice un rediseño.",
+          "Los ramos se venden en varios tamaños, de XS a XL. Cada tamaño es una combinación del mismo producto, con su precio, y la ficha da la medida del jarrón de cada uno."
+        ] },
+        detalles: { h: "Detalles", list: [
+          "Complementos para añadir al pedido: iniciales de madera, una pizarra o un código QR que lleva a una nota de voz para quien recibe las flores.",
+          "Las fichas tienen URL legibles, URL canónica y datos estructurados de producto y de migas de pan."
+        ] }
+      },
+      shots: {
+        inicio: { caption: "Portada: un carrusel de fotos a todo lo ancho y, debajo, los más vendidos.", alt: "Portada de Tavola: el logo y el menú arriba, la foto grande de un ramo de flores rosas y eucalipto y, debajo, cuatro ramos con su precio" }
+      },
+      phones: {
+        caption: "La portada en el móvil.",
+        alt: ["El logo de Tavola y el carrito arriba, el carrusel con la foto de un ramo y, debajo, las novedades, el boletín y el pie"]
+      }
+    },
+
+    ca: {
+      title: "Botiga online de Tavola — Sergi Sagrera",
+      description: "Desenvolupament i SEO de la botiga online de Tavola, una floristeria de Barcelona, feta des de zero amb PrestaShop.",
+      ogAlt: "La botiga online de Tavola a l'ordinador i al mòbil",
+      url: "https://tavola.es/",
+      kind: "E-commerce · Floristeria & Decoració",
+      role: "Desenvolupament i SEO",
+      langs: "Castellà",
+      lead: "Botiga online de Tavola, una floristeria de Barcelona que també ven parament de taula i decoració. La vaig fer des de zero amb PrestaShop i em vaig encarregar del catàleg, del disseny i del\u00a0SEO.",
+      sections: {
+        tienda: { h: "La botiga", p: [
+          "Ven rams, flors en gerro, centres de taula i flor artificial, a més de vaixelles, cristalleria, coberteria i tèxtil de taula. També té subscripcions setmanals de flors i tallers.",
+          "El catàleg es recorre per tipus de producte (flors, parament de taula i decoració), per ocasió (naixements, aniversaris, Sant\u00a0Valentí, Sant\u00a0Jordi o Nadal) i per preu. Les vaixelles, a més, s'agrupen per col·lecció."
+        ] },
+        tema: { h: "Com està feta", p: [
+          "La primera versió és del 2023. El 2025 li vaig fer un redisseny.",
+          "Els rams es venen en diverses mides, de la XS a la XL. Cada mida és una combinació del mateix producte, amb el seu preu, i la fitxa indica les mesures del gerro de cadascuna."
+        ] },
+        detalles: { h: "Detalls", list: [
+          "Complements per afegir a la comanda: inicials de fusta, una pissarra o un codi QR que porta a una nota de veu per a qui rep les flors.",
+          "Les fitxes tenen URL llegibles, URL canònica i dades estructurades de producte i de molles de pa."
+        ] }
+      },
+      shots: {
+        inicio: { caption: "Portada: un carrusel de fotos a tota l'amplada i, a sota, els més venuts.", alt: "Portada de Tavola: el logotip i el menú a dalt, la foto gran d'un ram de flors roses i eucaliptus i, a sota, quatre rams amb el seu preu" }
+      },
+      phones: {
+        caption: "La portada al mòbil.",
+        alt: ["El logotip de Tavola i el carretó a dalt, el carrusel amb la foto d'un ram i, a sota, les novetats, el butlletí i el peu"]
+      }
+    },
+
+    en: {
+      title: "Tavola online store — Sergi Sagrera",
+      description: "Development and SEO for the online store of Tavola, a Barcelona florist, built from scratch on PrestaShop.",
+      ogAlt: "Tavola's online store on a computer and on a phone",
+      url: "https://tavola.es/",
+      kind: "E-commerce · Florist & Decor",
+      role: "Development and SEO",
+      langs: "Spanish",
+      lead: "Online store for Tavola, a Barcelona florist that also sells tableware and home decor. I\u00a0built it from scratch on PrestaShop and took care of the catalog, the design and the\u00a0SEO.",
+      sections: {
+        tienda: { h: "The store", p: [
+          "It sells bouquets, flowers in vases, centerpieces and artificial flowers, as well as dinnerware, glassware, cutlery and table linen. It also offers weekly flower subscriptions and workshops.",
+          "The catalog can be browsed by product type (flowers, tableware and decor), by occasion (births, anniversaries, Valentine's Day, Sant\u00a0Jordi or Christmas) and by price. Dinnerware is also grouped by collection."
+        ] },
+        tema: { h: "How it's built", p: [
+          "The first version dates from 2023. In 2025 I\u00a0redesigned it.",
+          "Bouquets come in several sizes, from XS to XL. Each size is a combination of the same product, with its own price, and the product page gives the vase size for each one."
+        ] },
+        detalles: { h: "Details", list: [
+          "Add-ons for the order: wooden initials, a chalkboard or a QR code that leads to a voice message for the person receiving the flowers.",
+          "Product pages have readable URLs, a canonical URL and structured data for the product and the breadcrumbs."
+        ] }
+      },
+      shots: {
+        inicio: { caption: "Home page: a full-\u2060width photo carousel and, below it, the best sellers.", alt: "Tavola's home page: the logo and menu at the top, a large photo of a bouquet of pink flowers and eucalyptus and, below, four bouquets with their prices" }
+      },
+      phones: {
+        caption: "The home page on a phone.",
+        alt: ["The Tavola logo and the cart at the top, the carousel with a photo of a bouquet and, below, the new arrivals, the newsletter and the footer"]
+      }
+    }
   }
 };

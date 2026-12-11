@@ -134,7 +134,8 @@ export function caseHTML(c, l, t) {
   const site = `<a class="proj-link" href="${x.url || c.es.url}" target="_blank" rel="noopener">${t.projects.view}<span class="vh"> (${c.name})</span><span class="arr" aria-hidden="true">↗</span></a>`;
   // las tecnologías, al final: en el móvil los datos van en dos columnas y ellas, a todo el ancho
   const facts = [
-    [u.year, c.year],
+    // «2023 - 2026» se escribe «2023–2026», como en la ficha de la portada
+    [u.year, c.year.replace(/\s*-\s*/g, "–")],
     [u.kind, x.kind, langEs],
     [u.role, x.role, langEs],
     [u.langs, x.langs, langEs],
